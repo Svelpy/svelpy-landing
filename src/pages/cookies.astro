@@ -24,31 +24,24 @@ const summary = [
     }}
   >
     <!-- Tabla resumen rápida -->
-    <div
-      slot="before"
-      class="mb-14 overflow-hidden rounded-2xl border border-white/10"
-    >
-      <h2
-        class="border-b border-white/10 bg-primary-900 px-6 py-4 text-lg text-white"
-      >
-        Resumen rápido
-      </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="font-mono text-xs tracking-wider text-primary-400 uppercase">
-            <tr class="border-b border-white/10">
-              <th class="px-6 py-3 font-medium">Tipo</th>
-              <th class="px-6 py-3 font-medium">Propósito</th>
-              <th class="px-6 py-3 font-medium">Duración</th>
+    <div slot="before" class="mb-14">
+      <h2 class="type-title text-2xl text-primary-900">Resumen rápido</h2>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-left text-base">
+          <thead class="text-primary-600">
+            <tr class="border-b-3 border-primary-900">
+              <th class="py-3 pr-6 font-semibold">Tipo</th>
+              <th class="py-3 pr-6 font-semibold">Propósito</th>
+              <th class="py-3 font-semibold">Duración</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-white/10 text-primary-300">
+          <tbody class="divide-y divide-primary-200 text-primary-800">
             {
               summary.map((row) => (
                 <tr>
-                  <td class="px-6 py-3 font-mono text-secondary-600">{row.type}</td>
-                  <td class="px-6 py-3">{row.purpose}</td>
-                  <td class="px-6 py-3">{row.duration}</td>
+                  <td class="py-3 pr-6 font-semibold text-primary-900">{row.type}</td>
+                  <td class="py-3 pr-6">{row.purpose}</td>
+                  <td class="py-3">{row.duration}</td>
                 </tr>
               ))
             }

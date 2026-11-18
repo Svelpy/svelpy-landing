@@ -1,9 +1,7 @@
 ---
 // Contact.astro — Sección "Contacto"
 import { companyInfo, services, whatsappUrl } from "../data/company";
-import ArrowRightIcon from "./icons/ArrowRightIcon.astro";
 import MailIcon from "./icons/MailIcon.astro";
-import MapPinIcon from "./icons/MapPinIcon.astro";
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
 
 const serviceOptions = [
@@ -15,107 +13,95 @@ const serviceOptions = [
 
 const channels = [
   {
-    label: "Email",
-    hint: "Consultas y presupuestos",
-    value: companyInfo.email,
-    href: `mailto:${companyInfo.email}`,
-    icon: MailIcon,
-    external: false,
-  },
-  {
     label: "WhatsApp",
-    hint: "Atención directa",
     value: companyInfo.whatsapp,
     href: whatsappUrl,
     icon: WhatsappIcon,
     external: true,
   },
+  {
+    label: "Email",
+    value: companyInfo.email,
+    href: `mailto:${companyInfo.email}`,
+    icon: MailIcon,
+    external: false,
+  },
 ];
 
+// Lo que pasa después de enviar la consulta: es una secuencia, por eso va numerada
 const nextSteps = [
-  "Revisamos tu mensaje y te contactamos.",
-  "Agendamos una reunión para entender tu necesidad.",
-  "Recibes una propuesta con alcance, cronograma e inversión.",
+  "Leemos tu mensaje y te contactamos.",
+  "Agendamos una reunión para entender lo que necesitas.",
+  "Te enviamos una propuesta con alcance, cronograma e inversión.",
 ];
 
 const fieldClass =
-  "w-full rounded-lg border border-white/10 bg-white/3 px-4 py-3 text-white placeholder:text-primary-500 outline-none transition focus:border-secondary focus:ring-4 focus:ring-secondary/15";
-const labelClass = "mb-2 block text-sm font-medium text-white";
+  "w-full rounded-lg border border-white/15 bg-primary-800 px-4 py-3 text-base text-white placeholder:text-primary-400 outline-none transition-colors focus:border-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
+const labelClass = "mb-2 block text-base font-medium text-white";
 ---
 
 <section
   id="contacto"
-  class="relative isolate overflow-hidden border-t border-white/10 bg-primary-950 py-24 md:py-36"
+  class="bg-primary-900 py-24 md:py-32"
   aria-labelledby="contacto-title"
 >
-  <!-- Halo a sangre desde el borde de la pantalla -->
   <div
-    class="glow absolute -bottom-72 -left-72 -z-10 size-200 opacity-70"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div
-    class="container-page grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-0"
+    class="container-page grid gap-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20"
   >
     <!-- Información -->
-    <div class="flex flex-col lg:pr-16" data-reveal>
-      <p class="eyebrow text-secondary">07 — Contacto</p>
-      <h2
-        id="contacto-title"
-        class="mt-5 text-4xl leading-[1.02] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl"
-      >
-        ¿Tienes un proyecto en mente?
+    <div>
+      <h2 id="contacto-title" class="type-heading text-white">
+        Cuéntanos qué necesitas
       </h2>
-      <p class="mt-6 max-w-md text-lg leading-relaxed text-primary-400">
-        Cuéntanos tu idea y te contactaremos para conocer los detalles de tu
-        proyecto.
+      <p class="mt-6 max-w-120 text-lg leading-relaxed text-primary-300 md:text-xl">
+        Completa el formulario con lo que tienes en mente, aunque todavía sea
+        una idea general.
       </p>
 
-      <ul class="mt-12 border-t border-white/10 lg:mt-auto">
+      <h3 class="type-title mt-12 text-xl text-white">Qué pasa después</h3>
+      <ol class="mt-5 space-y-4">
+        {
+          nextSteps.map((step, index) => (
+            <li class="flex gap-4 text-primary-300">
+              <span
+                class="flex size-7 shrink-0 items-center justify-center rounded-full border border-secondary text-sm font-semibold text-secondary"
+                aria-hidden="true"
+              >
+                {index + 1}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h3 class="type-title mt-12 text-xl text-white">Escríbenos directo</h3>
+      <ul class="mt-5 space-y-3">
         {
           channels.map((channel) => (
-            <li class="border-b border-white/10">
+            <li>
               <a
                 href={channel.href}
                 {...(channel.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                class="group flex items-center gap-4 py-5"
+                class="group inline-flex items-center gap-3 text-lg text-white"
               >
                 <channel.icon class="size-5 shrink-0 text-secondary" />
-                <span class="min-w-0 flex-1">
-                  <span class="block font-mono text-[11px] tracking-[0.14em] text-primary-500 uppercase">
-                    {channel.label} · {channel.hint}
-                  </span>
-                  <span class="mt-1 block truncate text-lg text-white transition-colors group-hover:text-secondary">
-                    {channel.value}
-                  </span>
+                <span class="sr-only">{channel.label}:</span>
+                <span class="underline decoration-white/30 decoration-1 underline-offset-4 transition-colors group-hover:decoration-secondary">
+                  {channel.value}
                 </span>
-                <ArrowRightIcon class="size-5 shrink-0 text-primary-500" />
               </a>
             </li>
           ))
         }
-        <li class="flex items-center gap-4 border-b border-white/10 py-5">
-          <MapPinIcon class="size-5 shrink-0 text-secondary" />
-          <span>
-            <span class="block font-mono text-[11px] tracking-[0.14em] text-primary-500 uppercase">
-              Ubicación
-            </span>
-            <span class="mt-1 block text-lg text-white">{companyInfo.location}</span>
-          </span>
-        </li>
       </ul>
     </div>
 
     <!-- Formulario -->
-    <div class="lg:border-l lg:border-white/10 lg:pl-16" data-reveal>
-      <h3 class="text-2xl text-white md:text-3xl">Hablemos de tu proyecto</h3>
-      <p class="mt-3 text-primary-400">
-        Completa el formulario y te contactaremos para conocer mejor lo que
-        necesita tu empresa.
-      </p>
+    <div>
+      <h3 class="sr-only">Formulario de contacto</h3>
 
       <form
         id="contact-form"
@@ -123,7 +109,7 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
         method="POST"
         accept-charset="UTF-8"
         data-email={companyInfo.email}
-        class="relative mt-8 grid grid-cols-1 gap-5 md:grid-cols-2"
+        class="relative grid grid-cols-1 gap-5 md:grid-cols-2"
       >
         <!-- Honeypot: los usuarios no deben completar este campo. -->
         <div class="absolute -left-2500" aria-hidden="true">
@@ -158,7 +144,7 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
 
         <div>
           <label for="contact-company" class={labelClass}>
-            Empresa <span class="font-normal text-primary-500"
+            Empresa <span class="font-normal text-primary-400"
               >(opcional)</span
             >
           </label>
@@ -244,7 +230,7 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
 
         <div class="md:col-span-2">
           <label for="contact-details" class={labelClass}>
-            Detalles del proyecto <span class="font-normal text-primary-500"
+            Detalles del proyecto <span class="font-normal text-primary-400"
               >(opcional)</span
             >
           </label>
@@ -256,7 +242,7 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
             aria-describedby="details-help"
             placeholder="Cuéntanos sobre tu empresa, el problema que quieres resolver, objetivos y plazos aproximados."
             class={`${fieldClass} resize-y`}></textarea>
-          <p id="details-help" class="mt-2 text-xs text-primary-400">
+          <p id="details-help" class="mt-2 text-sm text-primary-400">
             No incluyas contraseñas ni información confidencial.
           </p>
         </div>
@@ -268,12 +254,12 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
               name="acepta_privacidad"
               value="Sí"
               required
-              class="mt-0.5 size-4 shrink-0 accent-secondary"
+              class="mt-1 size-4 shrink-0 accent-secondary"
             />
-            <span class="text-sm text-primary-400">
+            <span class="text-base text-primary-300">
               He leído y acepto la <a
                 href="/privacidad"
-                class="font-medium text-white underline underline-offset-4 hover:text-secondary"
+                class="link text-white"
                 >política de privacidad</a
               > y autorizo el uso de mis datos para responder esta consulta.
               <span class="text-secondary" aria-hidden="true">*</span>
@@ -287,18 +273,18 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
           <button
             id="contact-submit"
             type="submit"
-            class="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-56"
+            class="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-52"
           >
             Enviar consulta
           </button>
-          <p class="text-xs text-primary-400">
-            Los campos marcados con * son obligatorios.
+          <p class="text-sm text-primary-400">
+            Los campos con * son obligatorios.
           </p>
         </div>
 
         <p
           id="contact-status"
-          class="min-h-6 text-sm text-primary-400 md:col-span-2"
+          class="min-h-6 text-base text-primary-300 md:col-span-2"
           role="status"
           aria-live="polite"
         >
@@ -324,7 +310,7 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
     submitButton.disabled = true;
     submitButton.textContent = "Enviando…";
     status.textContent = "Enviando tu consulta…";
-    status.className = "min-h-6 text-sm text-primary-400 md:col-span-2";
+    status.className = "min-h-6 text-base text-primary-300 md:col-span-2";
 
     try {
       const response = await fetch(form.action, {
@@ -337,14 +323,14 @@ const labelClass = "mb-2 block text-sm font-medium text-white";
 
       form.reset();
       status.textContent =
-        "¡Gracias! Recibimos tu consulta y te responderemos pronto.";
+        "Consulta enviada. Te responderemos pronto para agendar la reunión.";
       status.className =
-        "min-h-6 text-sm font-semibold text-white md:col-span-2";
+        "min-h-6 text-base font-semibold text-white md:col-span-2";
     } catch {
       const email = form.dataset.email;
-      status.innerHTML = `No pudimos enviar el mensaje. Inténtalo de nuevo o escríbenos a <a class="underline font-semibold" href="mailto:${email}">${email}</a>.`;
+      status.innerHTML = `La consulta no se envió. Vuelve a intentarlo o escríbenos a <a class="link" href="mailto:${email}">${email}</a>.`;
       status.className =
-        "min-h-6 text-sm font-semibold text-secondary md:col-span-2";
+        "min-h-6 text-base font-semibold text-secondary md:col-span-2";
     } finally {
       submitButton.disabled = false;
       submitButton.textContent = defaultButtonText;

@@ -15,7 +15,6 @@ export interface CompanyInfo {
   name: string;
   tagline: string;
   slogan: string;
-  sloganHighlight: string;
   email: string;
   phone: string;
   whatsapp: string;
@@ -36,6 +35,8 @@ export interface Service {
   id: string;
   title: string;
   description: string;
+  // Caso concreto para que un dueño de negocio se reconozca en el servicio
+  example: string;
   icon: IconName;
 }
 
@@ -56,13 +57,14 @@ export interface CompanyValue {
 
 export interface EngagementModel {
   id: string;
-  icon: IconName;
-  label: string;
   title: string;
-  description: string;
-  features: string[];
+  summary: string;
+  // Filas de la tabla comparativa (mismo orden en los tres modelos)
+  payment: string;
+  ownership: string;
+  includes: string;
+  fit: string;
   cta: string;
-  featured?: boolean;
 }
 
 export interface ProcessStep {
@@ -86,8 +88,7 @@ export interface SocialLink {
 export const companyInfo: CompanyInfo = {
   name: "Svelpy",
   tagline: "// build the future",
-  slogan: "Construimos el futuro digital de tu negocio",
-  sloganHighlight: "futuro digital",
+  slogan: "Hacemos el software con el que funciona tu negocio",
   email: "soporte@svelpy.com",
   phone: "+591 76727537",
   whatsapp: "+591 76727537",
@@ -97,9 +98,9 @@ export const companyInfo: CompanyInfo = {
   facebook: "https://www.facebook.com/share/1V7vU1Qdoo/",
   website: "https://svelpy.com/",
   description:
-    "Desarrollamos soluciones de software modernas, escalables y de alto rendimiento para empresas, negocios y emprendimientos que buscan crecer digitalmente.",
+    "Sistemas a medida, plataformas por suscripción y tiendas en línea para empresas y emprendimientos de Bolivia.",
   about:
-    "Somos un equipo apasionado por la tecnología, comprometido con entregar software que realmente funciona y que tu negocio necesita.",
+    "Somos un equipo de desarrollo de Santa Cruz de la Sierra. Nos ocupamos de la parte técnica para que tú te ocupes de tu negocio.",
   foundedYear: 2025,
   location: "Santa Cruz de la Sierra, Bolivia",
   mision:
@@ -124,30 +125,34 @@ export const socialLinks: SocialLink[] = [
 export const services: Service[] = [
   {
     id: "desarrollo-a-medida",
-    title: "Desarrollo a Medida",
+    title: "Sistemas a medida",
     description:
-      "Convertimos tu idea o tus procesos en software hecho a la medida de tu negocio, desde un MVP hasta una plataforma completa, con la tecnología adecuada para cada proyecto.",
+      "Software hecho para la forma en que ya trabaja tu negocio, desde una primera versión simple hasta una plataforma completa.",
+    example: "Un sistema de ventas, inventario y caja para tus sucursales.",
     icon: "code",
   },
   {
     id: "saas-platforms",
     title: "Plataformas SaaS",
     description:
-      "Diseñamos y construimos plataformas SaaS completas con autenticación, facturación, multi-tenancy y paneles de administración listos para escalar.",
+      "Plataformas por suscripción con cuentas de usuario, cobros recurrentes y panel de administración, listas para sumar clientes.",
+    example: "Un software de reservas que vendes a otros negocios de tu rubro.",
     icon: "saas",
   },
   {
     id: "ecommerce",
-    title: "Tiendas Online y eCommerce",
+    title: "Tiendas en línea",
     description:
-      "Creamos tiendas en línea optimizadas para la conversión con gestión de inventario, pasarelas de pago y experiencias de compra fluidas.",
+      "Catálogo, inventario y pagos en una tienda pensada para comprar fácil desde el celular.",
+    example: "Pedidos con fecha de entrega y pago por QR.",
     icon: "cart",
   },
   {
     id: "hosting",
-    title: "Hosting y Servidores",
+    title: "Hosting y servidores",
     description:
-      "Alojamos y administramos tu aplicación en servidores VPS o hosting, con dominio, certificado SSL, copias de seguridad y monitoreo para que funcione de forma estable y segura.",
+      "Publicamos y cuidamos tu aplicación: servidor, dominio, certificado de seguridad, copias de seguridad y monitoreo.",
+    example: "Mover tu sistema actual a un servidor estable y con respaldo.",
     icon: "server",
   },
 ];
@@ -157,49 +162,35 @@ export const services: Service[] = [
 export const engagementModels: EngagementModel[] = [
   {
     id: "a-medida",
-    icon: "code",
-    label: "Proyecto",
     title: "Desarrollo a medida",
-    description:
-      "Construimos tu sistema desde cero, adaptado a tus procesos. Al completar el pago, el código fuente es 100% tuyo.",
-    features: [
-      "Propuesta con alcance, cronograma e inversión total",
-      "Pagos por hitos de avance",
-      "Propiedad total del código fuente",
-      "30 días de garantía post-entrega",
-    ],
-    cta: "Solicitar propuesta",
+    summary: "Construimos tu sistema desde cero.",
+    payment:
+      "Por hitos de avance, según una propuesta con alcance, cronograma e inversión total.",
+    ownership: "Es 100% tuyo al completar el pago.",
+    includes: "30 días de garantía después de la entrega.",
+    fit: "Tus procesos son propios y quieres ser dueño del sistema.",
+    cta: "Pedir una propuesta",
   },
   {
     id: "saas",
-    icon: "refresh",
-    label: "Suscripción",
-    title: "Software como servicio",
-    description:
-      "Accede a nuestras plataformas listas para operar con un pago mensual, sin invertir en desarrollo ni en infraestructura propia.",
-    features: [
-      "Sin inversión inicial",
-      "Hosting y mantenimiento incluidos",
-      "Actualizaciones continuas",
-      "Soporte técnico incluido",
-    ],
+    title: "Suscripción",
+    summary: "Usas una de nuestras plataformas.",
+    payment: "Una cuota mensual, sin inversión inicial.",
+    ownership: "Lo administra Svelpy; tú usas la plataforma.",
+    includes: "Alojamiento, mantenimiento, actualizaciones y soporte técnico.",
+    fit: "Quieres empezar a operar pronto sin invertir en desarrollo.",
     cta: "Consultar planes",
-    featured: true,
   },
   {
     id: "alojamiento-soporte",
-    icon: "support",
-    label: "Mensual",
     title: "Alojamiento y soporte",
-    description:
-      "Un plan mensual para mantener tu software en línea, seguro y al día: alojamiento administrado, mantenimiento y mejoras continuas.",
-    features: [
-      "Alojamiento en VPS o hosting administrado",
-      "Dominio, SSL y copias de seguridad",
-      "Corrección de errores y monitoreo",
-      "Nuevas funcionalidades según tus prioridades",
-    ],
-    cta: "Consultar plan",
+    summary: "Mantenemos en línea el software que ya tienes.",
+    payment: "Una cuota mensual.",
+    ownership: "Sigue siendo tuyo.",
+    includes:
+      "Servidor administrado, dominio, SSL, copias de seguridad, corrección de errores, monitoreo y mejoras según tus prioridades.",
+    fit: "Ya tienes un sistema y necesitas que siga funcionando y al día.",
+    cta: "Consultar el plan",
   },
 ];
 
@@ -209,22 +200,22 @@ export const processSteps: ProcessStep[] = [
   {
     title: "Reunión inicial",
     description:
-      "Conversamos sobre tu negocio y el problema que quieres resolver, y evaluamos la viabilidad técnica del proyecto.",
+      "Conversamos sobre tu negocio y el problema que quieres resolver, y revisamos si es viable técnicamente.",
   },
   {
-    title: "Propuesta detallada",
+    title: "Propuesta",
     description:
-      "Recibes una propuesta técnica y económica con alcance, cronograma e inversión total.",
+      "Recibes por escrito el alcance, el cronograma y la inversión total antes de comprometerte.",
   },
   {
-    title: "Desarrollo ágil",
+    title: "Desarrollo por etapas",
     description:
-      "Trabajamos por iteraciones con entregas frecuentes, para que veas avances reales en cada etapa.",
+      "Entregamos avances frecuentes que puedes probar, en lugar de mostrarte todo al final.",
   },
   {
     title: "Entrega y soporte",
     description:
-      "Publicamos tu software en producción con 30 días de garantía y la opción de un plan de alojamiento y soporte.",
+      "Publicamos tu software con 30 días de garantía y, si quieres, un plan de alojamiento y soporte.",
   },
 ];
 

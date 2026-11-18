@@ -1,49 +1,138 @@
 ---
-// Hero.astro
-import { companyInfo } from "../data/company";
-import ArrowRightIcon from "./icons/ArrowRightIcon.astro";
-
-const [sloganStart, sloganEnd] = companyInfo.slogan.split(
-  companyInfo.sloganHighlight,
-);
+// Hero.astro — Titular + isotipo a gran escala + clientes
+import { clients, whatsappUrl } from "../data/company";
+import WhatsappIcon from "./icons/WhatsappIcon.astro";
 ---
 
-<section
-  id="hero"
-  class="relative isolate overflow-hidden bg-primary-950 pt-36 pb-20 md:pt-48 md:pb-28"
->
-  <!-- Fondo -->
-  <div
-    data-hero-glow
-    class="glow absolute -top-72 left-1/2 -z-10 h-136 w-[280] -translate-x-1/2 opacity-40"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div class="container-page">
-    <h1
-      data-hero-title
-      class="mt-8 max-w-6xl text-[clamp(2.75rem,8vw,6.75rem)] leading-[0.98] font-medium tracking-[-0.045em] text-white"
+<section id="hero" class="relative overflow-hidden bg-primary-900 pt-24 md:pt-36">
+  <div class="hero-grid container-page">
+    <!-- Isotipo: el corchete "<" y el ">" se cierran al cargar la página -->
+    <svg
+      class="hero-mark"
+      viewBox="84 84 912 912"
+      fill="none"
+      stroke-linecap="round"
+      stroke-width="112"
+      aria-hidden="true"
     >
-      {sloganStart}<span class="text-secondary"
-        >{companyInfo.sloganHighlight}</span
-      >{sloganEnd}
+      <g data-mark="open">
+        <path stroke="var(--color-paper)" d="M158 465 475 650"></path>
+        <path stroke="var(--color-secondary)" d="M158 465 540 243"></path>
+      </g>
+      <g data-mark="close">
+        <path stroke="var(--color-paper)" d="M601 433 920 615"></path>
+        <path stroke="var(--color-secondary)" d="M920 615 540 835"></path>
+      </g>
+    </svg>
+
+    <h1 data-hero-title class="hero-title type-display text-white">
+      Hacemos el software con el que funciona tu negocio.
     </h1>
 
-    <div
-      class="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
-    >
-      <p data-hero-fade class="max-w-xl text-base leading-relaxed text-primary-400 md:text-lg">
-        {companyInfo.description}
+    <div class="hero-intro" data-hero-fade>
+      <p class="max-w-136 text-lg leading-relaxed text-primary-300 md:text-xl">
+        Sistemas a medida, plataformas por suscripción y tiendas en línea para
+        empresas y emprendimientos de Bolivia. Antes de empezar sabes qué vas a
+        recibir, cuánto cuesta y cuándo se entrega.
       </p>
 
-      <div data-hero-fade class="flex shrink-0 flex-col gap-3 sm:flex-row">
-        <a href="#contacto" class="btn btn-primary">
-          Agenda una reunión
-          <ArrowRightIcon class="size-5" />
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#contacto" class="btn btn-primary">Agendar una reunión</a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          <WhatsappIcon class="size-5" />
+          Escribir por WhatsApp
         </a>
-        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
       </div>
     </div>
   </div>
+
+  <!-- Clientes -->
+  <div class="mt-16 border-t border-white/12 md:mt-24" data-hero-fade>
+    <div
+      class="container-page flex flex-col gap-5 py-8 md:flex-row md:items-center md:gap-12"
+    >
+      <p class="shrink-0 text-base text-primary-400">
+        Ya trabajan con software de Svelpy
+      </p>
+      <ul class="flex flex-wrap items-center gap-x-10 gap-y-4">
+        {
+          clients.map((client) => (
+            <li>
+              <a
+                href={client.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block rounded-sm opacity-75 transition-opacity hover:opacity-100"
+              >
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  class="h-12 w-auto brightness-0 invert md:h-14"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
 </section>
+
+<style>
+  .hero-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .hero-mark {
+    width: 5.5rem;
+    overflow: visible;
+  }
+
+  .hero-title {
+    position: relative;
+    z-index: 1;
+    max-width: 12.5em;
+    font-size: clamp(2.5rem, 1rem + 6.4vw, 6rem);
+    hyphens: manual;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+      column-gap: 3rem;
+      row-gap: 3rem;
+    }
+
+    .hero-title {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .hero-intro {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .hero-mark {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: end;
+      justify-self: end;
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    }
+  }
+</style>

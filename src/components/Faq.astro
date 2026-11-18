@@ -1,57 +1,50 @@
 ---
 // Faq.astro — Sección "Preguntas frecuentes"
 import { companyInfo, faqs } from "../data/company";
-import SectionHeading from "./SectionHeading.astro";
-import ArrowRightIcon from "./icons/ArrowRightIcon.astro";
 import PlusIcon from "./icons/PlusIcon.astro";
 ---
 
 <section
-  id="faq"
-  class="relative isolate overflow-clip border-y border-white/10 bg-primary-900 py-24 md:py-36"
-  aria-labelledby="faq-title"
+  id="preguntas"
+  class="surface-paper pb-24 md:pb-32"
+  aria-labelledby="preguntas-title"
 >
-  <!-- Halo de fondo -->
-  <div class="glow absolute -top-60 -left-72 -z-10 size-160 opacity-40" aria-hidden="true"></div>
-
-  <div class="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+  <div class="container-page">
+  <div
+    class="grid gap-10 border-t border-primary-200 pt-20 md:pt-28 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20"
+  >
     <div>
-      <SectionHeading
-        id="faq-title"
-        eyebrow="06 — Preguntas frecuentes"
-        title="Resolvemos tus dudas antes de empezar"
-      />
-      <p class="mt-6 text-primary-400" data-reveal>
-        ¿Tienes otra pregunta?
-        <a
-          href={`mailto:${companyInfo.email}`}
-          class="inline-flex items-center gap-1 font-semibold text-white underline decoration-secondary decoration-2 underline-offset-4 transition-colors hover:text-secondary"
+      <h2 id="preguntas-title" class="type-heading text-primary-900">
+        Preguntas frecuentes
+      </h2>
+      <p class="mt-6 text-primary-800">
+        ¿Tienes otra pregunta? Escríbenos a
+        <a href={`mailto:${companyInfo.email}`} class="link text-primary-900"
+          >{companyInfo.email}</a
         >
-          Escríbenos
-          <ArrowRightIcon class="size-4" />
-        </a>
       </p>
     </div>
 
-    <div class="divide-y divide-white/10 border-y border-white/10" data-reveal>
+    <div class="border-b border-primary-200">
       {
         faqs.map((faq) => (
-          <details class="faq-item group">
-            <summary class="flex cursor-pointer items-center justify-between gap-6 py-6 text-left">
-              <span class="font-display text-xl font-bold text-white transition-colors group-hover:text-secondary md:text-2xl">
+          <details class="faq-item group border-t border-primary-200">
+            <summary class="flex cursor-pointer items-start justify-between gap-6 py-6 text-left">
+              <span class="type-title text-xl text-primary-900">
                 {faq.question}
               </span>
-              <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-primary-950 text-primary-300 transition duration-300 group-open:rotate-45 group-open:border-secondary group-open:bg-secondary group-open:text-primary-950">
+              <span class="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-primary-900/25 text-primary-900 transition duration-300 group-open:rotate-45 group-open:border-primary-900 group-open:bg-primary-900 group-open:text-white">
                 <PlusIcon class="size-4" />
               </span>
             </summary>
-            <p data-faq-content class="max-w-2xl pb-6 leading-relaxed text-primary-400">
+            <p data-faq-content class="max-w-152 pb-7 leading-relaxed text-primary-800">
               {faq.answer}
             </p>
           </details>
         ))
       }
     </div>
+  </div>
   </div>
 </section>
 

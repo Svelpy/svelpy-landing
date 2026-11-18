@@ -8,64 +8,44 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
 
-  /* Tipografía */
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; /* titulares (bold) */
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; /* texto (regular) */
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; /* código, etiquetas */
+  /* Tipografía: una sola familia (Archivo). El eje de ancho es la voz de la marca:
+     titulares expandidos, texto en ancho normal. */
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
-  /* Primario — ciruela #2A182D */
-  --color-primary-950: #1c0f1e; /* fondo de hero y footer */
-  --color-primary-900: #2a182d; /* PRIMARIO: titulares, bloques oscuros, botones oscuros */
-  --color-primary-800: #3b2540; /* superficies elevadas sobre oscuro */
-  --color-primary-700: #503756; /* bordes y detalles sobre oscuro */
-  --color-primary-600: #6b5170; /* texto atenuado sobre claro */
+  /* Escala tipográfica (Bringhurst): 14 · 16 · 18 · 21 · 24 · 36 · 48 · 60 · 72 · 96 */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 3.75rem;
+  --text-6xl: 4.5rem;
+  --text-7xl: 6rem;
+
+  /* Ciruela: el fondo propio de la marca */
+  --color-primary-950: #211224; /* footer */
+  --color-primary-900: #2a182d; /* CIRUELA: fondo principal, texto sobre papel */
+  --color-primary-800: #3b2540; /* campos y superficies sobre ciruela; texto de párrafo sobre papel */
+  --color-primary-700: #503756;
+  --color-primary-600: #6b5170; /* texto atenuado sobre papel (5.9:1) */
   --color-primary-500: #8a7490;
-  --color-primary-400: #a897ac; /* texto atenuado sobre oscuro */
-  --color-primary-300: #c8bccb; /* párrafos sobre oscuro */
-  --color-primary-200: #e3dce4; /* bordes */
-  --color-primary-100: #f2eef3; /* separadores */
-  --color-primary-50: #f9f7f9; /* fondos alternos */
+  --color-primary-400: #a897ac; /* texto atenuado sobre ciruela (6:1) */
+  --color-primary-300: #c8bccb; /* LAVANDA: párrafos sobre ciruela (9:1) */
+  --color-primary-200: #ddd3df; /* reglas sobre papel */
+  --color-primary-100: #e8e1ea;
 
-  /* Secundario — naranja #FF4724 */
-  --color-secondary: #ff4724; /* SECUNDARIO: CTAs, acentos, texto grande */
-  --color-secondary-600: #d9381a; /* texto naranja pequeño sobre blanco (AA) */
+  /* Papel lila: fondo claro teñido de ciruela para las secciones de lectura */
+  --color-paper: #f1ecf2;
+
+  /* Naranja Svelpy: CTAs y trazos del isotipo (texto ciruela encima: 4.9:1) */
+  --color-secondary: #ff4724;
   --color-secondary-400: #ff6b4d; /* hover */
-  --color-secondary-100: #ffe6e0;
-  --color-secondary-50: #fff4f1;
+  --color-secondary-700: #b42a10; /* naranja legible sobre papel (5.4:1) */
 
-  /* Neutro */
   --color-neutral: #ffffff;
-
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-blink: blink 1.1s steps(2, start) infinite;
-  --animate-fade-in: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  @keyframes blink {
-    to {
-      visibility: hidden;
-    }
-  }
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 }
 
 @layer base {
@@ -74,34 +54,52 @@
     scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  html {
     color-scheme: dark;
   }
 
   body {
-    background-color: var(--color-primary-950);
+    background-color: var(--color-primary-900);
     color: var(--color-primary-300);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+
+    @media (min-width: 768px) {
+      font-size: var(--text-lg);
+    }
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  select {
+    color-scheme: dark;
+  }
+
+  select option {
+    background-color: var(--color-primary-800);
+    color: var(--color-neutral);
+  }
+
+  select option:disabled {
+    color: var(--color-primary-400);
   }
 
   ::selection {
     background-color: var(--color-secondary);
-    color: var(--color-primary-950);
+    color: var(--color-primary-900);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-secondary);
+    outline: 2px solid var(--focus-ring, var(--color-secondary));
     outline-offset: 3px;
   }
 
@@ -125,176 +123,146 @@
     width: 100%;
     max-width: 76rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: 1rem;
+
+    @media (min-width: 640px) {
+      padding-inline: 1.5rem;
+    }
 
     @media (min-width: 768px) {
       padding-inline: 2rem;
     }
   }
 
-  /* Botones */
+  /* Superficie clara: el naranja no alcanza 3:1 sobre papel, el foco pasa a ciruela */
+  .surface-paper {
+    --focus-ring: var(--color-primary-900);
+    background-color: var(--color-paper);
+    color: var(--color-primary-800);
+    color-scheme: light;
+  }
+
+  /* Titulares: Archivo expandido. Es el rasgo tipográfico de la marca. */
+  .type-display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+
+  .type-heading {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 750;
+    font-size: clamp(var(--text-3xl), 2rem + 2.4vw, var(--text-5xl));
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .type-title {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  /* Botones: píldoras, como los trazos redondeados del isotipo */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.8rem 1.4rem;
-    border: 1px solid transparent;
-    border-radius: 0.625rem;
-    font-family: var(--font-display);
-    font-size: 0.975rem;
-    font-weight: 700;
-    line-height: 1.25;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font-size: var(--text-base);
+    font-stretch: 110%;
+    font-weight: 650;
+    line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     transition:
       background-color 0.2s ease,
       border-color 0.2s ease,
-      color 0.2s ease,
-      box-shadow 0.2s ease,
-      transform 0.2s ease;
-
-    &:active {
-      transform: translateY(1px);
-    }
+      color 0.2s ease;
   }
 
   .btn-sm {
-    padding: 0.55rem 1rem;
-    font-size: 0.875rem;
-    border-radius: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1.125rem;
+    font-size: var(--text-sm);
   }
 
-  /* Naranja con texto ciruela: contraste 4.9:1 */
   .btn-primary {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
     background-color: var(--color-secondary);
-    color: var(--color-primary-950);
-    box-shadow: 0 10px 30px -12px rgb(255 71 36 / 0.65);
-
-    /* Brillo diagonal que cruza el botón al pasar el cursor */
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        105deg,
-        transparent 35%,
-        rgb(255 255 255 / 0.35) 50%,
-        transparent 65%
-      );
-      transform: translateX(-120%);
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    color: var(--color-primary-900);
 
     &:hover {
       background-color: var(--color-secondary-400);
-
-      &::after {
-        transform: translateX(120%);
-      }
     }
   }
 
+  /* Contorno claro, sobre ciruela */
+  .btn-outline {
+    border-color: rgb(255 255 255 / 0.32);
+    color: var(--color-neutral);
+
+    &:hover {
+      border-color: var(--color-neutral);
+      background-color: rgb(255 255 255 / 0.06);
+    }
+  }
+
+  /* Ciruela sólido, sobre papel */
   .btn-dark {
     background-color: var(--color-primary-900);
     color: var(--color-neutral);
 
     &:hover {
-      background-color: var(--color-primary-800);
+      background-color: var(--color-primary-700);
     }
   }
 
-  .btn-ghost {
-    background-color: rgb(255 255 255 / 0.04);
-    border-color: rgb(255 255 255 / 0.18);
-    color: var(--color-neutral);
+  /* Contorno ciruela, sobre papel */
+  .btn-outline-dark {
+    border-color: rgb(42 24 45 / 0.35);
+    color: var(--color-primary-900);
 
     &:hover {
-      background-color: rgb(255 255 255 / 0.09);
-      border-color: rgb(255 255 255 / 0.32);
+      border-color: var(--color-primary-900);
+      background-color: rgb(42 24 45 / 0.05);
     }
   }
 
-  .btn-outline {
-    background-color: rgb(255 255 255 / 0.04);
-    border-color: rgb(255 255 255 / 0.18);
-    color: var(--color-neutral);
+  /* Enlace de texto con subrayado de marca */
+  .link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-secondary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s ease;
 
     &:hover {
-      background-color: rgb(255 255 255 / 0.09);
-      border-color: rgb(255 255 255 / 0.32);
+      text-decoration-color: currentColor;
     }
-  }
-
-  /* Etiqueta superior de sección */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  /* Chips de tecnología / etiquetas */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.35rem 0.6rem;
-    border: 1px solid rgb(255 255 255 / 0.1);
-    border-radius: 0.375rem;
-    background-color: rgb(255 255 255 / 0.04);
-    color: var(--color-primary-300);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.2;
-  }
-
-  .chip-dark {
-    border-color: rgb(255 255 255 / 0.1);
-    background-color: rgb(255 255 255 / 0.04);
-    color: var(--color-primary-300);
-  }
-
-  /* Cuadrícula fina para fondos oscuros */
-  .bg-grid-dark {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%);
-  }
-
-  /* Halo naranja */
-  .glow {
-    background: radial-gradient(closest-side, rgb(255 71 36 / 0.32), transparent);
-    filter: blur(24px);
-    pointer-events: none;
   }
 }
 
-/* Animaciones (GSAP): solo ocultan contenido cuando hay JS (clase .js en <html>) */
-.js [data-reveal] {
-  opacity: 0;
-}
-
+/* Animación de entrada del hero (GSAP). Solo oculta contenido cuando hay JS
+   y el usuario no pidió reducir el movimiento. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Los titulares se muestran cuando SplitText los divide */
-  .js [data-hero-title],
-  .js [data-split] {
+  .js [data-hero-title] {
     visibility: hidden;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
-    opacity: 1;
+  .js [data-hero-fade],
+  .js [data-mark] {
+    opacity: 0;
   }
 }
 
@@ -303,12 +271,12 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-primary-950);
+  background: var(--color-primary-900);
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-primary-700);
-  border: 2px solid var(--color-primary-950);
+  border: 2px solid var(--color-primary-900);
   border-radius: 999px;
 }
 

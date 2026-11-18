@@ -16,28 +16,17 @@ const { page, cta } = Astro.props;
 const mailto = `mailto:${companyInfo.email}?subject=${encodeURIComponent(cta.subject)}`;
 ---
 
-<header
-  class="relative isolate overflow-hidden bg-primary-950 pt-32 pb-16 md:pt-40 md:pb-20"
->
-  <div class="bg-grid-dark absolute inset-0 -z-10" aria-hidden="true"></div>
-  <div
-    class="glow absolute -top-48 right-[-10%] -z-10 size-160"
-    aria-hidden="true"
-  >
-  </div>
-
+<header class="bg-primary-900 pt-32 pb-16 md:pt-40 md:pb-20">
   <div class="container-page max-w-4xl">
-    <nav aria-label="Ruta de navegación" class="font-mono text-xs text-primary-400">
+    <nav aria-label="Ruta de navegación" class="text-base text-primary-400">
       <a href="/" class="transition-colors hover:text-white">Inicio</a>
       <span class="mx-2" aria-hidden="true">/</span>
-      <span class="text-secondary" aria-current="page">{page.title}</span>
+      <span class="text-primary-300" aria-current="page">{page.title}</span>
     </nav>
-    <h1 class="mt-6 text-4xl leading-[1.05] text-white md:text-6xl">
+    <h1 class="type-heading mt-6 text-white">
       {page.title}
     </h1>
-    <p
-      class="mt-6 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-primary-300"
-    >
+    <p class="mt-6 text-base text-primary-400">
       Última actualización: {page.lastUpdated}
     </p>
     <p class="mt-6 max-w-3xl text-lg leading-relaxed text-primary-300">
@@ -46,17 +35,18 @@ const mailto = `mailto:${companyInfo.email}?subject=${encodeURIComponent(cta.sub
   </div>
 </header>
 
+<div class="surface-paper">
 <div class="container-page max-w-4xl py-16 md:py-24">
   <slot name="before" />
 
   <div class="space-y-12">
     {
       page.sections.map((section) => (
-        <section class="border-l-2 border-white/10 pl-6 transition-colors hover:border-secondary md:pl-8">
-          <h2 class="text-xl text-white md:text-2xl">{section.title}</h2>
+        <section class="border-t border-primary-200 pt-8">
+          <h2 class="type-title text-2xl text-primary-900">{section.title}</h2>
           <ul class="mt-4 space-y-3">
             {section.content.map((item) => (
-              <li class="flex gap-3 leading-relaxed text-primary-300">
+              <li class="flex gap-3 leading-relaxed text-primary-800">
                 <span
                   class="mt-2.5 size-1.5 shrink-0 rounded-full bg-secondary"
                   aria-hidden="true"
@@ -74,12 +64,12 @@ const mailto = `mailto:${companyInfo.email}?subject=${encodeURIComponent(cta.sub
 
   <!-- CTA de contacto -->
   <div
-    class="relative isolate mt-12 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl bg-primary-900 p-8 sm:flex-row sm:items-center md:p-10"
+    class="mt-16 flex flex-col items-start justify-between gap-6 border-t-3 border-primary-900 pt-8 sm:flex-row sm:items-center"
   >
-    <div class="bg-grid-dark absolute inset-0 -z-10" aria-hidden="true"></div>
-    <p class="font-display text-xl font-bold text-white md:text-2xl">
+    <p class="type-title text-xl text-primary-900 md:text-2xl">
       {cta.question}
     </p>
-    <a href={mailto} class="btn btn-primary shrink-0">{cta.label}</a>
+    <a href={mailto} class="btn btn-dark shrink-0">{cta.label}</a>
   </div>
+</div>
 </div>
