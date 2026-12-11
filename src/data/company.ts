@@ -100,7 +100,7 @@ export const companyInfo: CompanyInfo = {
   description:
     "Sistemas a medida, plataformas por suscripción y tiendas en línea para empresas y emprendimientos de Bolivia.",
   about:
-    "Somos un equipo de desarrollo de Santa Cruz de la Sierra. Nos ocupamos de la parte técnica para que tú te ocupes de tu negocio.",
+    "Somos un equipo de Santa Cruz de la Sierra. Tú te ocupas de tu negocio y nosotros, de la tecnología.",
   foundedYear: 2025,
   location: "Santa Cruz de la Sierra, Bolivia",
   mision:
