@@ -1,14 +1,16 @@
 ---
-// Pestaña flotante de WhatsApp, pegada al borde derecho
+// Pestaña flotante de WhatsApp, pegada al borde derecho.
+// Se oculta en Contacto, que ya ofrece WhatsApp y donde taparía el formulario.
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
 import { whatsappUrl } from "../data/company";
 ---
 
 <a
+  id="floating-whatsapp"
   href={whatsappUrl}
   target="_blank"
   rel="noopener noreferrer"
-  class="group fixed right-0 bottom-6 z-40 flex h-14 w-13 items-center justify-center rounded-l-xl bg-white text-secondary shadow-[0_4px_20px_rgb(0_0_0/0.22)] transition-colors hover:text-secondary-700 focus-visible:-outline-offset-4 focus-visible:outline-primary-900 md:w-14"
+  class="group fixed right-0 bottom-6 z-40 flex h-14 w-13 items-center justify-center rounded-l-xl bg-white text-secondary shadow-[0_4px_20px_rgb(0_0_0/0.22)] transition-[color,translate,visibility] duration-300 data-hidden:invisible data-hidden:translate-x-full motion-reduce:transition-none hover:text-secondary-700 focus-visible:-outline-offset-4 focus-visible:outline-primary-900 md:w-14"
   aria-label="Escribir por WhatsApp"
 >
   <WhatsappIcon class="size-7" />
@@ -20,3 +22,16 @@ import { whatsappUrl } from "../data/company";
     Escribir por WhatsApp
   </span>
 </a>
+
+<script>
+  const tab = document.querySelector<HTMLAnchorElement>("#floating-whatsapp");
+  const contact = document.querySelector("#contacto");
+
+  if (tab && contact) {
+    new IntersectionObserver(
+      ([entry]) => tab.toggleAttribute("data-hidden", entry.isIntersecting),
+      // Solo cuenta cuando la sección llega a la altura de la pestaña
+      { rootMargin: "0px 0px -80px 0px" },
+    ).observe(contact);
+  }
+</script>

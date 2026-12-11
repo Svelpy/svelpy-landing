@@ -42,65 +42,76 @@ const labelClass = "mb-2 block text-base font-medium text-white";
 
 <section
   id="contacto"
-  class="bg-primary-900 py-24 md:py-32"
+  class="bg-primary-900 py-16 md:py-32"
   aria-labelledby="contacto-title"
 >
   <div
-    class="container-page grid gap-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20"
+    class="container-page flex flex-col lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20"
   >
-    <!-- Información -->
-    <div>
-      <h2 id="contacto-title" class="type-heading text-white">
-        Cuéntanos qué necesitas
-      </h2>
-      <p class="mt-6 max-w-120 text-lg leading-relaxed text-primary-300 md:text-xl">
-        Completa el formulario con lo que tienes en mente, aunque todavía sea
-        una idea general.
-      </p>
+    <!-- Información. En móvil el formulario sube y "Qué pasa después" queda al final. -->
+    <div class="contents lg:block">
+      <div>
+        <h2 id="contacto-title" class="type-heading text-white">
+          Cuéntanos qué necesitas
+        </h2>
+        <p class="mt-6 max-w-120 text-lg leading-relaxed text-primary-300 md:text-xl">
+          Completa el formulario con lo que tienes en mente, aunque todavía sea
+          una idea general.
+        </p>
+      </div>
 
-      <h3 class="type-title mt-12 text-xl text-white">Qué pasa después</h3>
-      <ol class="mt-5 space-y-4">
-        {
-          nextSteps.map((step, index) => (
-            <li class="flex gap-4 text-primary-300">
-              <span
-                class="flex size-7 shrink-0 items-center justify-center rounded-full border border-secondary text-sm font-semibold text-secondary"
-                aria-hidden="true"
-              >
-                {index + 1}
-              </span>
-              <span>{step}</span>
-            </li>
-          ))
-        }
-      </ol>
-
-      <h3 class="type-title mt-12 text-xl text-white">Escríbenos directo</h3>
-      <ul class="mt-5 space-y-3">
-        {
-          channels.map((channel) => (
-            <li>
-              <a
-                href={channel.href}
-                {...(channel.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                class="group inline-flex items-center gap-3 text-lg text-white"
-              >
-                <channel.icon class="size-5 shrink-0 text-secondary" />
-                <span class="sr-only">{channel.label}:</span>
-                <span class="underline decoration-white/30 decoration-1 underline-offset-4 transition-colors group-hover:decoration-secondary">
-                  {channel.value}
+      <div class="order-last mt-6 border-t border-white/15 pt-10 lg:mt-12 lg:border-0 lg:pt-0">
+        <h3 class="type-title text-xl text-white">Qué pasa después</h3>
+        <ol class="mt-5 space-y-4">
+          {
+            nextSteps.map((step, index) => (
+              <li class="flex gap-4 text-primary-300">
+                <span
+                  class="flex size-7 shrink-0 items-center justify-center rounded-full border border-secondary text-sm font-semibold text-secondary"
+                  aria-hidden="true"
+                >
+                  {index + 1}
                 </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+                <span>{step}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="mt-8 lg:mt-12">
+        <h3 class="type-title text-xl text-white max-lg:sr-only">
+          Escríbenos directo
+        </h3>
+        <ul class="grid max-w-120 grid-cols-2 gap-3 lg:mt-5 lg:block lg:space-y-3">
+          {
+            channels.map((channel) => (
+              <li>
+                <a
+                  href={channel.href}
+                  {...(channel.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  class="group flex h-12 items-center justify-center gap-3 rounded-full border border-white/30 font-semibold text-white transition-colors hover:border-white lg:inline-flex lg:h-auto lg:justify-start lg:rounded-none lg:border-0 lg:text-lg lg:font-normal"
+                >
+                  <channel.icon class="size-5 shrink-0 text-secondary" />
+                  <span class="lg:sr-only">
+                    {channel.label}
+                    <span class="max-lg:hidden">:</span>
+                  </span>
+                  <span class="underline decoration-white/30 decoration-1 underline-offset-4 transition-colors group-hover:decoration-secondary max-lg:hidden">
+                    {channel.value}
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
 
     <!-- Formulario -->
-    <div>
+    <div class="mt-10 lg:mt-0">
       <h3 class="sr-only">Formulario de contacto</h3>
 
       <form
