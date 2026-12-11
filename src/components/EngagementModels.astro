@@ -1,7 +1,7 @@
 ---
 // EngagementModels.astro — Sección "Modelos de trabajo" como tabla comparativa.
-// En escritorio las filas se alinean entre columnas con subgrid; en móvil cada
-// modelo se apila con sus propias etiquetas.
+// En escritorio las filas se alinean entre columnas con subgrid; en móvil y
+// tablet se elige un modelo con pestañas. Sin JavaScript se apilan los tres.
 import { engagementModels } from "../data/company";
 import SectionHeading from "./SectionHeading.astro";
 
@@ -11,6 +11,13 @@ const rows = [
   { key: "includes", label: "Incluye" },
   { key: "fit", label: "Te conviene si" },
 ] as const;
+
+// Nombres cortos para que las tres pestañas quepan en un celular
+const tabLabels: Record<string, string> = {
+  "a-medida": "A medida",
+  saas: "Suscripción",
+  "alojamiento-soporte": "Soporte",
+};
 ---
 
 <section
@@ -26,7 +33,25 @@ const rows = [
       layout="split"
     />
 
-    <div class="models mt-14 md:mt-20">
+    <div class="model-tabs mt-10" role="tablist" aria-label="Modelos de trabajo">
+      {
+        engagementModels.map((model, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${model.id}`}
+            class="model-tab"
+            aria-controls={`panel-${model.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {tabLabels[model.id] ?? model.title}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="models mt-8 lg:mt-20">
       <div class="models-labels" aria-hidden="true">
         <span></span>
         {rows.map((row) => <span class="models-label">{row.label}</span>)}
@@ -34,8 +59,13 @@ const rows = [
       </div>
 
       {
-        engagementModels.map((model) => (
-          <article class="model" aria-labelledby={`modelo-${model.id}`}>
+        engagementModels.map((model, i) => (
+          <article
+            id={`panel-${model.id}`}
+            class="model"
+            aria-labelledby={`modelo-${model.id}`}
+            data-active={i === 0 ? "true" : "false"}
+          >
             <header class="model-head">
               <h3
                 id={`modelo-${model.id}`}
@@ -48,7 +78,7 @@ const rows = [
 
             <dl class="model-rows">
               {rows.map((row) => (
-                <div class="model-row">
+                <div class="model-row" data-row={row.key}>
                   <dt class="model-dt">{row.label}</dt>
                   <dd class="text-primary-800">{model[row.key]}</dd>
                 </div>
@@ -73,7 +103,8 @@ const rows = [
     gap: 3.5rem;
   }
 
-  .models-labels {
+  .models-labels,
+  .model-tabs {
     display: none;
   }
 
@@ -98,6 +129,61 @@ const rows = [
   .model-cta {
     padding-top: 1.5rem;
     border-top: 1px solid var(--color-primary-200);
+  }
+
+  /* Móvil y tablet: un modelo a la vez, elegido con pestañas */
+  @media (max-width: 1023.98px) {
+    :global(.js) .model-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+      max-width: 32rem;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .model-tab {
+      min-height: 2.75rem;
+      border-radius: 999px;
+      color: var(--color-primary-800);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .model-tab[aria-selected="true"] {
+      background: var(--color-primary-900);
+      color: #fff;
+    }
+
+    :global(.js) .model[data-active="false"] {
+      display: none;
+    }
+
+    :global(.js) .model-head {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .model-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* "Te conviene si" ayuda a elegir: va primero y destacado */
+    .model-row[data-row="fit"] {
+      order: -1;
+      margin-bottom: 0.5rem;
+      padding: 1rem 1.125rem;
+      border: 0;
+      border-radius: 0.75rem;
+      background: #fff;
+    }
   }
 
   @media (min-width: 1024px) {
@@ -163,3 +249,42 @@ const rows = [
     }
   }
 </style>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".model-tab")];
+  const panels = tabs.map((tab) =>
+    document.getElementById(tab.getAttribute("aria-controls") ?? ""),
+  );
+  const compact = window.matchMedia("(max-width: 1023.98px)");
+
+  const select = (index: number) => {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i]?.setAttribute("data-active", String(i === index));
+    });
+  };
+
+  // En escritorio los modelos son columnas de una tabla, no paneles de pestañas
+  const syncRoles = () => {
+    panels.forEach((panel) => {
+      if (compact.matches) panel?.setAttribute("role", "tabpanel");
+      else panel?.removeAttribute("role");
+    });
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = (i + step + tabs.length) % tabs.length;
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  compact.addEventListener("change", syncRoles);
+  syncRoles();
+</script>
