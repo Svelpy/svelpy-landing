@@ -69,7 +69,7 @@ const navItems = [
 
   <div
     id="mobile-menu"
-    class="hidden border-t border-white/10 bg-primary-900 backdrop-blur-lg lg:hidden"
+    class="hidden h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-primary-900 md:h-[calc(100dvh-4.5rem)] lg:hidden"
   >
     <ul class="container-page flex flex-col gap-1 py-4">
       {
@@ -129,6 +129,7 @@ const navItems = [
   const setMenu = (open: boolean) => {
     menuOpen = open;
     menu?.classList.toggle("hidden", !open);
+    document.documentElement.classList.toggle("overflow-hidden", open);
     toggle?.setAttribute("aria-expanded", String(open));
     toggle?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     toggle?.querySelector(".menu-icon-open")?.classList.toggle("hidden", open);
