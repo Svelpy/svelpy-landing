@@ -1,10 +1,10 @@
 ---
-// Hero.astro — Titular + isotipo a gran escala + clientes
-import { clients, whatsappUrl } from "../data/company";
+// Hero.astro — Titular + isotipo a gran escala
+import { whatsappUrl } from "../data/company";
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
 ---
 
-<section id="hero" class="relative overflow-hidden bg-primary-900 pt-24 md:pt-36">
+<section id="hero" class="relative overflow-hidden bg-primary-900 pt-20 pb-16 md:pt-36 md:pb-24">
   <div class="hero-grid container-page">
     <!-- Isotipo: el corchete "<" y el ">" se cierran al cargar la página -->
     <svg
@@ -30,13 +30,13 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
     </h1>
 
     <div class="hero-intro" data-hero-fade>
-      <p class="max-w-136 text-lg leading-relaxed text-primary-300 md:text-xl">
+      <p class="mx-auto max-w-136 text-lg leading-relaxed text-primary-300 md:text-xl lg:mx-0">
         Sistemas a medida, plataformas por suscripción y tiendas en línea para
         empresas y emprendimientos de Bolivia. Antes de empezar sabes qué vas a
         recibir, cuánto cuesta y cuándo se entrega.
       </p>
 
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
         <a href="#contacto" class="btn btn-primary">Agendar una reunión</a>
         <a
           href={whatsappUrl}
@@ -51,48 +51,21 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
     </div>
   </div>
 
-  <!-- Clientes -->
-  <div class="mt-16 border-t border-white/12 md:mt-24" data-hero-fade>
-    <div
-      class="container-page flex flex-col gap-5 py-8 md:flex-row md:items-center md:gap-12"
-    >
-      <p class="shrink-0 text-base text-primary-400">
-        Ya trabajan con software de Svelpy
-      </p>
-      <ul class="flex flex-wrap items-center gap-x-10 gap-y-4">
-        {
-          clients.map((client) => (
-            <li>
-              <a
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block rounded-sm opacity-75 transition-opacity hover:opacity-100"
-              >
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  class="h-12 w-auto brightness-0 invert md:h-14"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
 </section>
 
 <style>
   .hero-grid {
     display: grid;
     gap: 2rem;
+    text-align: center;
   }
 
+  /* En móvil y tablet el isotipo va grande y centrado sobre el titular */
   .hero-mark {
-    width: 5.5rem;
+    justify-self: center;
+    width: min(50vw, 18rem);
+    /* El viewBox es cuadrado y deja aire arriba y abajo del dibujo */
+    margin-block: -2rem -1.5rem;
     overflow: visible;
   }
 
@@ -100,6 +73,7 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
     position: relative;
     z-index: 1;
     max-width: 12.5em;
+    margin-inline: auto;
     font-size: clamp(2.875rem, 1rem + 6.4vw, 6rem);
     hyphens: manual;
   }
@@ -109,11 +83,13 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
       grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
       column-gap: 3rem;
       row-gap: 3rem;
+      text-align: left;
     }
 
     .hero-title {
       grid-column: 1 / -1;
       grid-row: 1;
+      margin-inline: 0;
     }
 
     .hero-intro {
@@ -127,6 +103,7 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
       align-self: end;
       justify-self: end;
       width: 100%;
+      margin-block: 0;
     }
   }
 
