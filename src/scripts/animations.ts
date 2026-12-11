@@ -51,42 +51,60 @@ const animateHero = () => {
   });
 };
 
-// Preguntas frecuentes: abre y cierra cada <details> animando la altura
+// Preguntas frecuentes: abre y cierra cada <details> animando la altura.
+// Solo una queda abierta a la vez.
 const animateFaq = () => {
-  document.querySelectorAll<HTMLDetailsElement>("details.faq-item").forEach((details) => {
-    const summary = details.querySelector("summary");
-    const content = details.querySelector<HTMLElement>("[data-faq-content]");
-    if (!summary || !content) return;
+  const items = [...document.querySelectorAll<HTMLDetailsElement>("details.faq-item")];
+  const contentOf = (details: HTMLDetailsElement) =>
+    details.querySelector<HTMLElement>("[data-faq-content]");
 
-    summary.addEventListener("click", (event) => {
+  // El atributo name cierra las demás de golpe; aquí lo hacemos con animación
+  items.forEach((details) => details.removeAttribute("name"));
+
+  const close = (details: HTMLDetailsElement) => {
+    const content = contentOf(details);
+    if (!content) return;
+    gsap.killTweensOf(content);
+    gsap.to(content, {
+      height: 0,
+      paddingBottom: 0,
+      opacity: 0,
+      overflow: "hidden",
+      duration: 0.3,
+      ease: "power2.inOut",
+      onComplete: () => {
+        details.open = false;
+        gsap.set(content, { clearProps: "all" });
+      },
+    });
+  };
+
+  const open = (details: HTMLDetailsElement) => {
+    const content = contentOf(details);
+    if (!content) return;
+    gsap.killTweensOf(content);
+    gsap.set(content, { clearProps: "all" });
+    details.open = true;
+    gsap.from(content, {
+      height: 0,
+      paddingBottom: 0,
+      opacity: 0,
+      overflow: "hidden",
+      duration: 0.4,
+      ease: "power2.out",
+      clearProps: "all",
+    });
+  };
+
+  items.forEach((details) => {
+    details.querySelector("summary")?.addEventListener("click", (event) => {
       event.preventDefault();
-      gsap.killTweensOf(content);
-
       if (details.open) {
-        gsap.to(content, {
-          height: 0,
-          opacity: 0,
-          duration: 0.3,
-          ease: "power2.inOut",
-          onComplete: () => {
-            details.open = false;
-            gsap.set(content, { clearProps: "all" });
-          },
-        });
-      } else {
-        details.open = true;
-        gsap.fromTo(
-          content,
-          { height: 0, opacity: 0, overflow: "hidden" },
-          {
-            height: "auto",
-            opacity: 1,
-            duration: 0.4,
-            ease: "power2.out",
-            onComplete: () => gsap.set(content, { clearProps: "all" }),
-          },
-        );
+        close(details);
+        return;
       }
+      items.filter((other) => other !== details && other.open).forEach(close);
+      open(details);
     });
   });
 };
