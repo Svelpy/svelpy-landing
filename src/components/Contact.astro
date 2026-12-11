@@ -28,13 +28,6 @@ const channels = [
   },
 ];
 
-// Lo que pasa después de enviar la consulta: es una secuencia, por eso va numerada
-const nextSteps = [
-  "Leemos tu mensaje y te contactamos.",
-  "Agendamos una reunión para entender lo que necesitas.",
-  "Te enviamos una propuesta con alcance, cronograma e inversión.",
-];
-
 const fieldClass =
   "w-full rounded-lg border border-white/15 bg-primary-800 px-4 py-3 text-base text-white placeholder:text-primary-400 outline-none transition-colors focus:border-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
 const labelClass = "mb-2 block text-base font-medium text-white";
@@ -48,7 +41,7 @@ const labelClass = "mb-2 block text-base font-medium text-white";
   <div
     class="container-page flex flex-col lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20"
   >
-    <!-- Información. En móvil el formulario sube y "Qué pasa después" queda al final. -->
+    <!-- Información. En móvil el formulario sube y los datos de contacto quedan encima. -->
     <div class="contents lg:block">
       <div>
         <h2 id="contacto-title" class="type-heading text-white">
@@ -58,25 +51,6 @@ const labelClass = "mb-2 block text-base font-medium text-white";
           Completa el formulario con lo que tienes en mente, aunque todavía sea
           una idea general.
         </p>
-      </div>
-
-      <div class="order-last mt-6 border-t border-white/15 pt-10 lg:mt-12 lg:border-0 lg:pt-0">
-        <h3 class="type-title text-xl text-white">Qué pasa después</h3>
-        <ol class="mt-5 space-y-4">
-          {
-            nextSteps.map((step, index) => (
-              <li class="flex gap-4 text-primary-300">
-                <span
-                  class="flex size-7 shrink-0 items-center justify-center rounded-full border border-secondary text-sm font-semibold text-secondary"
-                  aria-hidden="true"
-                >
-                  {index + 1}
-                </span>
-                <span>{step}</span>
-              </li>
-            ))
-          }
-        </ol>
       </div>
 
       <div class="mt-8 lg:mt-12">
@@ -250,12 +224,8 @@ const labelClass = "mb-2 block text-base font-medium text-white";
             name="detalles"
             rows="5"
             maxlength="2000"
-            aria-describedby="details-help"
             placeholder="Cuéntanos sobre tu empresa, el problema que quieres resolver, objetivos y plazos aproximados."
             class={`${fieldClass} resize-y`}></textarea>
-          <p id="details-help" class="mt-2 text-sm text-primary-400">
-            No incluyas contraseñas ni información confidencial.
-          </p>
         </div>
 
         <div class="md:col-span-2">
@@ -288,9 +258,6 @@ const labelClass = "mb-2 block text-base font-medium text-white";
           >
             Enviar consulta
           </button>
-          <p class="text-sm text-primary-400">
-            Los campos con * son obligatorios.
-          </p>
         </div>
 
         <p
