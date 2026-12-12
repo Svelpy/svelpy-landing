@@ -25,21 +25,21 @@ const summary = [
   >
     <!-- Tabla resumen rápida -->
     <div slot="before" class="mb-14">
-      <h2 class="type-title text-2xl text-primary-900">Resumen rápido</h2>
+      <h2 class="type-title text-2xl text-ink">Resumen rápido</h2>
       <div class="mt-6 overflow-x-auto">
         <table class="w-full text-left text-base">
-          <thead class="text-primary-600">
+          <thead class="text-muted">
             <tr>
               <th class="py-3 pr-6 font-semibold">Tipo</th>
               <th class="py-3 pr-6 font-semibold">Propósito</th>
               <th class="py-3 font-semibold">Duración</th>
             </tr>
           </thead>
-          <tbody class="text-primary-800">
+          <tbody class="text-body">
             {
               summary.map((row) => (
                 <tr>
-                  <td class="py-3 pr-6 font-semibold text-primary-900">{row.type}</td>
+                  <td class="py-3 pr-6 font-semibold text-ink">{row.type}</td>
                   <td class="py-3 pr-6">{row.purpose}</td>
                   <td class="py-3">{row.duration}</td>
                 </tr>

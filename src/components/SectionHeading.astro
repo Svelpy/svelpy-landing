@@ -4,13 +4,11 @@ interface Props {
   id: string;
   title: string;
   description?: string;
-  // "paper": sección clara · "plum": sección ciruela
-  tone?: "paper" | "plum";
   // "split": título a la izquierda y descripción alineada abajo a la derecha
   layout?: "stack" | "split";
 }
 
-const { id, title, description, tone = "paper", layout = "stack" } = Astro.props;
+const { id, title, description, layout = "stack" } = Astro.props;
 const split = layout === "split";
 ---
 
@@ -23,10 +21,7 @@ const split = layout === "split";
 >
   <h2
     id={id}
-    class:list={[
-      "type-heading",
-      tone === "paper" ? "text-primary-900" : "text-white",
-    ]}
+    class="type-heading text-ink"
   >
     {title}
   </h2>
@@ -35,7 +30,7 @@ const split = layout === "split";
       <p
         class:list={[
           "max-w-120 text-lg leading-relaxed md:text-xl",
-          tone === "paper" ? "text-primary-600" : "text-primary-300",
+          "text-muted",
           !split && "mt-6",
         ]}
       >

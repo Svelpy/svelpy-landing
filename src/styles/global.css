@@ -32,25 +32,17 @@
   --text-6xl: 4.5rem;
   --text-7xl: 6rem;
 
-  /* Ciruela: el fondo propio de la marca */
-  --color-primary-950: #211224; /* footer */
-  --color-primary-900: #2a182d; /* CIRUELA: fondo principal, texto sobre papel */
-  --color-primary-800: #3b2540; /* campos y superficies sobre ciruela; texto de párrafo sobre papel */
-  --color-primary-700: #503756;
-  --color-primary-600: #6b5170; /* texto atenuado sobre papel (5.9:1) */
-  --color-primary-500: #8a7490;
-  --color-primary-400: #a897ac; /* texto atenuado sobre ciruela (6:1) */
-  --color-primary-300: #c8bccb; /* LAVANDA: párrafos sobre ciruela (9:1) */
-  --color-primary-200: #ddd3df; /* reglas sobre papel */
-  --color-primary-100: #e8e1ea;
+  /* Base neutra: la página es blanca y alterna con un gris muy suave */
+  --color-ink: #19171b; /* titulares y botón oscuro */
+  --color-body: #48454d; /* párrafos */
+  --color-muted: #6e6b73; /* texto atenuado (5.2:1 sobre blanco) */
+  --color-line: #e6e5e8; /* bordes de paneles, campos y botones */
+  --color-mist: #f6f6f7; /* secciones alternas */
 
-  /* Papel lila: fondo claro teñido de ciruela para las secciones de lectura */
-  --color-paper: #f1ecf2;
-
-  /* Naranja Svelpy: CTAs y trazos del isotipo (texto ciruela encima: 4.9:1) */
+  /* Naranja Svelpy: solo botón principal y pequeños detalles (texto ink encima) */
   --color-secondary: #ff4724;
   --color-secondary-400: #ff6b4d; /* hover */
-  --color-secondary-700: #b42a10; /* naranja legible sobre papel (5.4:1) */
+  --color-secondary-700: #b42a10; /* naranja legible como texto (errores) */
 
   --color-neutral: #ffffff;
 }
@@ -61,12 +53,12 @@
     scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
-    background-color: var(--color-primary-900);
-    color: var(--color-primary-300);
+    background-color: var(--color-neutral);
+    color: var(--color-body);
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.6;
@@ -87,26 +79,17 @@
     text-wrap: pretty;
   }
 
-  select {
-    color-scheme: dark;
-  }
-
-  select option {
-    background-color: var(--color-primary-800);
-    color: var(--color-neutral);
-  }
-
   select option:disabled {
-    color: var(--color-primary-400);
+    color: var(--color-muted);
   }
 
   ::selection {
     background-color: var(--color-secondary);
-    color: var(--color-primary-900);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--focus-ring, var(--color-secondary));
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 
@@ -139,14 +122,6 @@
     @media (min-width: 768px) {
       padding-inline: 2rem;
     }
-  }
-
-  /* Superficie clara: el naranja no alcanza 3:1 sobre papel, el foco pasa a ciruela */
-  .surface-paper {
-    --focus-ring: var(--color-primary-900);
-    background-color: var(--color-paper);
-    color: var(--color-primary-800);
-    color-scheme: light;
   }
 
   /* Titulares: Space Grotesk en negrita y con interletraje cerrado */
@@ -211,40 +186,30 @@
 
   .btn-primary {
     background-color: var(--color-secondary);
-    color: var(--color-primary-900);
+    color: var(--color-ink);
 
     &:hover {
       background-color: var(--color-secondary-400);
     }
   }
 
-  /* Relleno translúcido claro, sobre ciruela */
+  /* Secundario: solo borde */
   .btn-outline {
-    background-color: rgb(255 255 255 / 0.1);
-    color: var(--color-neutral);
+    border-color: var(--color-line);
+    background-color: var(--color-neutral);
+    color: var(--color-ink);
 
     &:hover {
-      background-color: rgb(255 255 255 / 0.17);
+      border-color: var(--color-ink);
     }
   }
 
-  /* Ciruela sólido, sobre papel */
   .btn-dark {
-    background-color: var(--color-primary-900);
+    background-color: var(--color-ink);
     color: var(--color-neutral);
 
     &:hover {
-      background-color: var(--color-primary-700);
-    }
-  }
-
-  /* Relleno translúcido ciruela, sobre papel */
-  .btn-outline-dark {
-    background-color: rgb(42 24 45 / 0.08);
-    color: var(--color-primary-900);
-
-    &:hover {
-      background-color: rgb(42 24 45 / 0.15);
+      background-color: var(--color-body);
     }
   }
 
@@ -282,15 +247,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-primary-900);
+  background: var(--color-neutral);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-primary-700);
-  border: 2px solid var(--color-primary-900);
+  background: #d3d2d7;
+  border: 2px solid var(--color-neutral);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-secondary);
+  background: var(--color-muted);
 }

@@ -15,15 +15,15 @@ const quickLinks = [
   title="Página no encontrada"
   description="La página que buscas no existe en Svelpy."
 >
-  <section class="flex min-h-svh items-center bg-primary-900 pt-28 pb-20">
+  <section class="flex min-h-svh items-center bg-white pt-28 pb-20">
     <div class="container-page">
-      <IsotipoMark variant="light" class="size-16" />
+      <IsotipoMark variant="dark" class="size-16" />
 
-      <h1 class="type-display mt-10 text-[clamp(2.5rem,1rem+5vw,4.5rem)] text-white">
+      <h1 class="type-display mt-10 text-[clamp(2.5rem,1rem+5vw,4.5rem)] text-ink">
         Esta página no existe
       </h1>
 
-      <p class="mt-6 max-w-120 text-lg leading-relaxed text-primary-300">
+      <p class="mt-6 max-w-120 text-lg leading-relaxed text-body">
         Puede que el enlace esté mal escrito o que la página se haya movido.
         Vuelve al inicio o elige una sección.
       </p>
@@ -38,7 +38,7 @@ const quickLinks = [
           {
             quickLinks.map((link) => (
               <li>
-                <a href={link.href} class="link text-white">
+                <a href={link.href} class="link text-ink">
                   {link.label}
                 </a>
               </li>

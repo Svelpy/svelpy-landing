@@ -4,7 +4,7 @@ import { whatsappUrl } from "../data/company";
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
 ---
 
-<section id="hero" class="relative overflow-hidden bg-primary-900 pt-20 pb-16 md:pt-36 md:pb-24">
+<section id="hero" class="relative overflow-hidden bg-white pt-20 pb-16 md:pt-36 md:pb-24">
   <div class="hero-grid container-page">
     <!-- Isotipo: el corchete "<" y el ">" se cierran al cargar la página -->
     <svg
@@ -16,21 +16,21 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
       aria-hidden="true"
     >
       <g data-mark="open">
-        <path stroke="var(--color-paper)" d="M158 465 475 650"></path>
-        <path stroke="var(--color-secondary)" d="M158 465 540 243"></path>
+        <path stroke="var(--color-secondary)" d="M158 465 475 650"></path>
+        <path stroke="var(--color-ink)" d="M158 465 540 243"></path>
       </g>
       <g data-mark="close">
-        <path stroke="var(--color-paper)" d="M601 433 920 615"></path>
-        <path stroke="var(--color-secondary)" d="M920 615 540 835"></path>
+        <path stroke="var(--color-secondary)" d="M601 433 920 615"></path>
+        <path stroke="var(--color-ink)" d="M920 615 540 835"></path>
       </g>
     </svg>
 
-    <h1 data-hero-title class="hero-title type-display text-white">
+    <h1 data-hero-title class="hero-title type-display text-ink">
       Hacemos el software con el que funciona tu negocio.
     </h1>
 
     <div class="hero-intro" data-hero-fade>
-      <p class="mx-auto max-w-136 text-lg leading-relaxed text-primary-300 md:text-xl lg:mx-0">
+      <p class="mx-auto max-w-136 text-lg leading-relaxed text-body md:text-xl lg:mx-0">
         Sistemas a medida, plataformas por suscripción y tiendas en línea para
         empresas y emprendimientos de Bolivia. Antes de empezar sabes qué vas a
         recibir, cuánto cuesta y cuándo se entrega.
@@ -67,6 +67,8 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
     /* El viewBox es cuadrado y deja aire arriba y abajo del dibujo */
     margin-block: -2rem -1.5rem;
     overflow: visible;
+    /* Isotipo de marca a plena intensidad */
+    opacity: 1;
   }
 
   .hero-title {

@@ -22,7 +22,7 @@ const tabLabels: Record<string, string> = {
 
 <section
   id="modelos"
-  class="surface-paper pt-12 pb-20 md:pt-16 md:pb-28"
+  class="bg-white pt-12 pb-20 md:pt-16 md:pb-28"
   aria-labelledby="modelos-title"
 >
   <div class="container-page">
@@ -72,24 +72,24 @@ const tabLabels: Record<string, string> = {
           <header class="model-head">
             <h3
               id={`modelo-${model.id}`}
-              class="type-title text-2xl text-primary-900 lg:text-3xl"
+              class="type-title text-2xl text-ink lg:text-3xl"
             >
               {model.title}
             </h3>
-            <p class="mt-2 text-primary-600">{model.summary}</p>
+            <p class="mt-2 text-muted">{model.summary}</p>
           </header>
 
           <dl class="model-rows">
             {rows.map((row) => (
               <div class="model-row" data-row={row.key}>
                 <dt class="model-dt">{row.label}</dt>
-                <dd class="text-primary-800">{model[row.key]}</dd>
+                <dd class="text-body">{model[row.key]}</dd>
               </div>
             ))}
           </dl>
 
           <div class="model-cta">
-            <a href="#contacto" class="btn btn-outline-dark w-full sm:w-auto">
+            <a href="#contacto" class="btn btn-outline w-full sm:w-auto">
               {model.cta}
             </a>
           </div>
@@ -120,7 +120,7 @@ const tabLabels: Record<string, string> = {
 
   .model-dt {
     margin-bottom: 0.25rem;
-    color: var(--color-primary-600);
+    color: var(--color-muted);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     font-weight: 500;
@@ -139,13 +139,13 @@ const tabLabels: Record<string, string> = {
       max-width: 32rem;
       padding: 0.25rem;
       border-radius: 999px;
-      background: #fff;
+      background: var(--color-mist);
     }
 
     .model-tab {
       min-height: 2.75rem;
       border-radius: 999px;
-      color: var(--color-primary-800);
+      color: var(--color-body);
       font-family: var(--font-display);
       font-size: var(--text-sm);
       font-weight: 600;
@@ -156,7 +156,7 @@ const tabLabels: Record<string, string> = {
     }
 
     .model-tab[aria-selected="true"] {
-      background: var(--color-primary-900);
+      background: var(--color-ink);
       color: #fff;
     }
 
@@ -181,7 +181,7 @@ const tabLabels: Record<string, string> = {
       padding: 1rem 1.125rem;
       border: 0;
       border-radius: 0.75rem;
-      background: #fff;
+      background: var(--color-mist);
     }
   }
 
@@ -237,7 +237,7 @@ const tabLabels: Record<string, string> = {
 
     .model-row[data-row="fit"] dd {
       max-width: 36rem;
-      color: var(--color-primary-900);
+      color: var(--color-ink);
       font-size: var(--text-xl);
       font-weight: 500;
       line-height: 1.35;

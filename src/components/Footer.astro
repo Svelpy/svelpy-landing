@@ -48,13 +48,13 @@ const columns = [
 ];
 ---
 
-<footer class="bg-primary-950 text-primary-300">
+<footer class="bg-mist text-body">
   <div class="container-page pt-16 pb-28 md:py-20">
     <div class="grid gap-10 lg:grid-cols-[1fr_2.3fr] lg:gap-16">
       <!-- Marca -->
       <div class="max-w-sm">
         <a href="/" aria-label="Svelpy, ir al inicio" class="inline-block">
-          <Logo variant="light" class="h-8 w-auto" loading="lazy" />
+          <Logo variant="dark" class="h-8 w-auto" loading="lazy" />
         </a>
 
         <ul class="mt-6 flex gap-2">
@@ -67,7 +67,7 @@ const columns = [
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={link.label}
-                  class="inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-primary-300 transition-colors hover:bg-secondary hover:text-primary-900"
+                  class="inline-flex size-10 items-center justify-center rounded-full bg-ink/5 text-ink transition-colors hover:bg-secondary"
                 >
                   <Icon class="size-5" />
                 </a>
@@ -81,13 +81,13 @@ const columns = [
       <div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-10 xl:grid-cols-4">
         {columns.map((column) => (
           <nav aria-label={column.title} class="min-w-0">
-            <p class="text-base font-semibold text-white">{column.title}</p>
+            <p class="text-base font-semibold text-ink">{column.title}</p>
             <ul class="mt-2.5 text-base">
               {column.links.map((link) => (
                 <li>
                   <a
                     href={link.href}
-                    class="inline-block py-1.5 wrap-anywhere transition-colors hover:text-white"
+                    class="inline-block py-1.5 wrap-anywhere transition-colors hover:text-ink"
                   >
                     {link.label}
                   </a>
@@ -98,12 +98,12 @@ const columns = [
         ))}
 
         <div class="min-w-0">
-          <p class="text-base font-semibold text-white">Contacto</p>
+          <p class="text-base font-semibold text-ink">Contacto</p>
           <ul class="mt-2.5 text-base">
             <li>
               <a
                 href={`mailto:${companyInfo.email}`}
-                class="inline-block py-1.5 wrap-anywhere transition-colors hover:text-white"
+                class="inline-block py-1.5 wrap-anywhere transition-colors hover:text-ink"
               >
                 {companyInfo.email}
               </a>
@@ -113,7 +113,7 @@ const columns = [
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-block py-1.5 wrap-anywhere transition-colors hover:text-white"
+                class="inline-block py-1.5 wrap-anywhere transition-colors hover:text-ink"
               >
                 {companyInfo.whatsapp}
               </a>
@@ -124,7 +124,7 @@ const columns = [
       </div>
     </div>
 
-    <div class="mt-16 text-sm text-primary-400">
+    <div class="mt-16 text-sm text-muted">
       <p>
         © {year} {companyInfo.name}. Todos los derechos reservados.
       </p>
