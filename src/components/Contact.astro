@@ -1,6 +1,7 @@
 ---
 // Contact.astro — Sección "Contacto"
 import { companyInfo, services, whatsappUrl } from "../data/company";
+import BackdropMark from "./BackdropMark.astro";
 import MailIcon from "./icons/MailIcon.astro";
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
 
@@ -35,11 +36,12 @@ const labelClass = "mb-2 block text-base font-medium text-white";
 
 <section
   id="contacto"
-  class="bg-primary-900 py-16 md:py-32"
+  class="relative overflow-hidden bg-primary-900 py-16 md:py-32"
   aria-labelledby="contacto-title"
 >
+  <BackdropMark class="-right-[50vw] bottom-[10vw] size-[130vw] lg:-right-[20vw] lg:-bottom-[16vw] lg:size-[74vw]" />
   <div
-    class="container-page flex flex-col lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20"
+    class="container-page relative flex flex-col lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20"
   >
     <!-- Información. En móvil el formulario sube y los datos de contacto quedan encima. -->
     <div class="contents lg:block">
@@ -85,7 +87,7 @@ const labelClass = "mb-2 block text-base font-medium text-white";
     </div>
 
     <!-- Formulario -->
-    <div class="mt-10 lg:mt-0">
+    <div class="mt-10 rounded-3xl border border-white/10 bg-primary-900/55 p-5 backdrop-blur-2xl md:p-8 lg:mt-0">
       <h3 class="sr-only">Formulario de contacto</h3>
 
       <form

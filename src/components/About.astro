@@ -1,6 +1,7 @@
 ---
 // About.astro — Sección "Nosotros": declaración + misión y visión
 import { companyInfo } from "../data/company";
+import BackdropMark from "./BackdropMark.astro";
 
 const pillars = [
   { label: "Misión", text: companyInfo.mision },
@@ -10,10 +11,11 @@ const pillars = [
 
 <section
   id="nosotros"
-  class="surface-paper pt-20 pb-14 md:pt-28 md:pb-16"
+  class="surface-paper relative overflow-hidden pt-20 pb-14 md:pt-28 md:pb-16"
   aria-labelledby="nosotros-title"
 >
-  <div class="container-page">
+  <BackdropMark tone="paper" class="-top-[18vw] -left-[48vw] size-[125vw] lg:-top-[12vw] lg:-left-[24vw] lg:size-[62vw]" />
+  <div class="container-page relative">
     <h2 id="nosotros-title" class="type-heading text-primary-900">Nosotros</h2>
 
     <p
@@ -24,7 +26,7 @@ const pillars = [
 
     <!-- En móvil y tablet, misión y visión van sobre un bloque ciruela -->
     <dl
-      class="mt-10 grid gap-9 rounded-2xl bg-primary-900 px-6 py-8 md:grid-cols-2 md:px-8 lg:mt-20 lg:gap-16 lg:rounded-none lg:bg-transparent lg:p-0"
+      class="mt-10 grid gap-9 rounded-2xl bg-primary-900/90 px-6 py-8 backdrop-blur-2xl md:grid-cols-2 md:px-8 lg:mt-20 lg:gap-16 lg:rounded-3xl lg:border lg:border-white/70 lg:bg-white/60 lg:p-10"
     >
       {
         pillars.map((pillar) => (

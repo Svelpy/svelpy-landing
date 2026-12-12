@@ -2,15 +2,17 @@
 // Process.astro — Sección "Proceso": cuatro pasos en orden, numerados porque son una secuencia.
 // En móvil y tablet es una línea de tiempo vertical; en escritorio, cuatro columnas.
 import { processSteps } from "../data/company";
+import BackdropMark from "./BackdropMark.astro";
 import SectionHeading from "./SectionHeading.astro";
 ---
 
 <section
   id="proceso"
-  class="bg-primary-900 py-20 md:py-28 lg:py-32"
+  class="relative overflow-hidden bg-primary-900 py-20 md:py-28 lg:py-32"
   aria-labelledby="proceso-title"
 >
-  <div class="container-page">
+  <BackdropMark class="top-1/2 -right-[48vw] size-[125vw] -translate-y-1/3 lg:-right-[20vw] lg:size-[72vw] lg:-translate-y-1/2" />
+  <div class="container-page relative">
     <SectionHeading
       id="proceso-title"
       tone="plum"
@@ -19,7 +21,7 @@ import SectionHeading from "./SectionHeading.astro";
       layout="split"
     />
 
-    <ol class="steps mt-12 md:mt-16 lg:mt-20">
+    <ol class="steps mt-12 rounded-3xl border border-white/10 bg-primary-900/55 p-6 backdrop-blur-2xl md:mt-16 md:p-8 lg:mt-20 lg:p-10">
       {
         processSteps.map((step, index) => (
           <li class="step">
