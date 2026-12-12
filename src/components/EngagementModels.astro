@@ -29,70 +29,72 @@ const tabLabels: Record<string, string> = {
     <SectionHeading
       id="modelos-title"
       title="Tres formas de trabajar con nosotros"
-      description="Elige según tu presupuesto y la etapa en la que está tu negocio."
+
       layout="split"
     />
 
-    <div class="model-tabs mt-10" role="tablist" aria-label="Modelos de trabajo">
-      {
-        engagementModels.map((model, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${model.id}`}
-            class="model-tab"
-            aria-controls={`panel-${model.id}`}
-            aria-selected={i === 0 ? "true" : "false"}
-            tabindex={i === 0 ? 0 : -1}
-          >
-            {tabLabels[model.id] ?? model.title}
-          </button>
-        ))
-      }
+    <div
+      class="model-tabs mt-10"
+      role="tablist"
+      aria-label="Modelos de trabajo"
+    >
+      {engagementModels.map((model, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${model.id}`}
+          class="model-tab"
+          aria-controls={`panel-${model.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {tabLabels[model.id] ?? model.title}
+        </button>
+      ))}
     </div>
 
     <div class="models mt-8 lg:mt-20">
       <div class="models-labels" aria-hidden="true">
         <span></span>
-        {rows.map((row) => <span class="models-label">{row.label}</span>)}
+        {rows.map((row) => (
+          <span class="models-label">{row.label}</span>
+        ))}
         <span></span>
       </div>
 
-      {
-        engagementModels.map((model, i) => (
-          <article
-            id={`panel-${model.id}`}
-            class="model"
-            aria-labelledby={`modelo-${model.id}`}
-            data-active={i === 0 ? "true" : "false"}
-          >
-            <header class="model-head">
-              <h3
-                id={`modelo-${model.id}`}
-                class="type-title text-2xl text-primary-900"
-              >
-                {model.title}
-              </h3>
-              <p class="mt-2 text-primary-600">{model.summary}</p>
-            </header>
+      {engagementModels.map((model, i) => (
+        <article
+          id={`panel-${model.id}`}
+          class="model"
+          aria-labelledby={`modelo-${model.id}`}
+          data-active={i === 0 ? "true" : "false"}
+        >
+          <header class="model-head">
+            <h3
+              id={`modelo-${model.id}`}
+              class="type-title text-2xl text-primary-900 lg:text-3xl"
+            >
+              {model.title}
+            </h3>
+            <p class="mt-2 text-primary-600">{model.summary}</p>
+          </header>
 
-            <dl class="model-rows">
-              {rows.map((row) => (
-                <div class="model-row" data-row={row.key}>
-                  <dt class="model-dt">{row.label}</dt>
-                  <dd class="text-primary-800">{model[row.key]}</dd>
-                </div>
-              ))}
-            </dl>
+          <dl class="model-rows">
+            {rows.map((row) => (
+              <div class="model-row" data-row={row.key}>
+                <dt class="model-dt">{row.label}</dt>
+                <dd class="text-primary-800">{model[row.key]}</dd>
+              </div>
+            ))}
+          </dl>
 
-            <div class="model-cta">
-              <a href="#contacto" class="btn btn-outline-dark w-full sm:w-auto">
-                {model.cta}
-              </a>
-            </div>
-          </article>
-        ))
-      }
+          <div class="model-cta">
+            <a href="#contacto" class="btn btn-outline-dark w-full sm:w-auto">
+              {model.cta}
+            </a>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
@@ -186,66 +188,70 @@ const tabLabels: Record<string, string> = {
     }
   }
 
+  /* Escritorio: una fila por modelo. A la izquierda, qué es y cómo pedirlo; a la
+     derecha, cuándo conviene (lo primero para decidir) y los tres datos con su etiqueta. */
   @media (min-width: 1024px) {
     .models {
-      grid-template-columns: 9.5rem repeat(3, minmax(0, 1fr));
-      grid-template-rows: repeat(6, auto);
       gap: 0;
+      border-bottom: 1px solid var(--color-primary-200);
     }
 
-    .models-labels,
     .model {
       display: grid;
-      grid-row: 1 / span 6;
-      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 4rem;
+      padding-block: 2.5rem;
+      border-top: 1px solid var(--color-primary-200);
+    }
+
+    .model:first-of-type {
+      border-top: 3px solid var(--color-primary-900);
+    }
+
+    .model-head {
+      grid-column: 1;
+      padding: 0;
+      border-top: 0;
+    }
+
+    .model-cta {
+      grid-column: 1;
+      align-self: end;
+      padding-top: 1.75rem;
+      border-top: 0;
     }
 
     .model-rows {
       display: grid;
-      grid-row: 2 / span 4;
-      grid-template-rows: subgrid;
-    }
-
-    .models-label {
-      padding-block: 1.4rem 1.25rem;
-      border-top: 1px solid var(--color-primary-200);
-      color: var(--color-primary-600);
-      font-family: var(--font-mono);
-      font-size: var(--text-sm);
-      font-weight: 500;
-    }
-
-    .models-labels > span:first-child {
-      border-top: 3px solid var(--color-primary-900);
-    }
-
-    .models-labels > span:last-child {
-      border-top: 1px solid var(--color-primary-200);
-    }
-
-    .model {
-      padding-left: 2rem;
-    }
-
-    .model-head {
-      padding-block: 1.5rem 2rem;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 2rem;
+      align-content: start;
     }
 
     .model-row {
-      padding-block: 1.25rem;
+      padding: 1rem 0 0;
+      border-top: 1px solid var(--color-primary-200);
     }
 
-    .model-dt {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+    /* "Te conviene si" es lo que decide: ocupa todo el ancho y va primero */
+    .model-row[data-row="fit"] {
+      grid-column: 1 / -1;
+      order: -1;
+      margin-bottom: 1.5rem;
+      padding: 0;
+      border-top: 0;
     }
 
-    .model-cta {
-      padding-top: 2rem;
+    .model-row[data-row="fit"] dd {
+      max-width: 36rem;
+      color: var(--color-primary-900);
+      font-size: var(--text-xl);
+      font-weight: 500;
+      line-height: 1.35;
+      text-wrap: balance;
     }
   }
 </style>
