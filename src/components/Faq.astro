@@ -12,7 +12,7 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
 >
   <div class="container-page">
     <div
-      class="grid gap-10 border-t border-primary-200 pt-14 md:pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20"
+      class="grid gap-10 pt-14 md:pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20"
     >
       <!-- En escritorio esta columna queda fija; en móvil la ayuda va al final -->
       <div class="contents lg:sticky lg:top-28 lg:block lg:self-start">
@@ -51,7 +51,7 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
                 <span class="type-title text-lg text-primary-900 md:text-xl">
                   {faq.question}
                 </span>
-                <span class="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-primary-900/25 text-primary-900 transition duration-300 group-open:rotate-45 group-open:border-primary-900 group-open:bg-primary-900 group-open:text-white">
+                <span class="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-900/10 text-primary-900 transition duration-300 group-open:rotate-45 group-open:bg-primary-900 group-open:text-white">
                   <PlusIcon class="size-4" />
                 </span>
               </summary>
@@ -67,20 +67,6 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
 </section>
 
 <style>
-  /* Líneas entre preguntas; se ocultan junto a la que está abierta */
-  .faq-item + .faq-item::before {
-    content: "";
-    display: block;
-    height: 1px;
-    margin-top: -1px;
-    background: var(--color-primary-200);
-  }
-
-  .faq-item[open]::before,
-  .faq-item[open] + .faq-item::before {
-    background: transparent;
-  }
-
   .faq-item summary {
     list-style: none;
   }

@@ -32,7 +32,6 @@ const columns = [
   {
     title: "Empresa",
     links: [
-      { label: "Modelos de trabajo", href: "/#modelos" },
       { label: "Cómo trabajamos", href: "/#proceso" },
       { label: "Nosotros", href: "/#nosotros" },
       { label: "Preguntas frecuentes", href: "/#preguntas" },
@@ -49,7 +48,7 @@ const columns = [
 ];
 ---
 
-<footer class="border-t border-white/10 bg-primary-950 text-primary-300">
+<footer class="bg-primary-950 text-primary-300">
   <div class="container-page pt-16 pb-28 md:py-20">
     <div class="grid gap-10 lg:grid-cols-[1fr_2.3fr] lg:gap-16">
       <!-- Marca -->
@@ -68,7 +67,7 @@ const columns = [
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={link.label}
-                  class="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-primary-300 transition-colors hover:border-secondary hover:bg-secondary hover:text-primary-900"
+                  class="inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-primary-300 transition-colors hover:bg-secondary hover:text-primary-900"
                 >
                   <Icon class="size-5" />
                 </a>
@@ -125,7 +124,7 @@ const columns = [
       </div>
     </div>
 
-    <div class="mt-16 border-t border-white/10 pt-8 text-sm text-primary-400">
+    <div class="mt-16 text-sm text-primary-400">
       <p>
         © {year} {companyInfo.name}. Todos los derechos reservados.
       </p>

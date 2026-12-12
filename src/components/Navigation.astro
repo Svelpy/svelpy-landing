@@ -4,7 +4,6 @@ import Logo from "./Logo.astro";
 
 const navItems = [
   { href: "#servicios", label: "Servicios" },
-  { href: "#modelos", label: "Modelos" },
   { href: "#proceso", label: "Proceso" },
   { href: "#nosotros", label: "Nosotros" },
   { href: "#preguntas", label: "Preguntas" },
@@ -14,7 +13,7 @@ const navItems = [
 <header
   id="site-header"
   data-scrolled="false"
-  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color] duration-300 data-[scrolled=true]:border-white/10 data-[scrolled=true]:bg-primary-900/95 data-[scrolled=true]:backdrop-blur-lg"
+  class="fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 data-[scrolled=true]:bg-primary-900/95 data-[scrolled=true]:backdrop-blur-lg"
 >
   <nav
     class="container-page flex h-16 items-center justify-between gap-6 md:h-18"
@@ -69,7 +68,7 @@ const navItems = [
 
   <div
     id="mobile-menu"
-    class="hidden h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-primary-900 md:h-[calc(100dvh-4.5rem)] lg:hidden"
+    class="hidden h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-primary-900 md:h-[calc(100dvh-4.5rem)] lg:hidden"
   >
     <ul class="container-page flex flex-col gap-1 py-4">
       {

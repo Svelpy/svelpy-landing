@@ -5,7 +5,6 @@ import IsotipoMark from "../components/icons/IsotipoMark.astro";
 
 const quickLinks = [
   { href: "/#servicios", label: "Servicios" },
-  { href: "/#modelos", label: "Modelos de trabajo" },
   { href: "/#proceso", label: "Cómo trabajamos" },
   { href: "/#nosotros", label: "Nosotros" },
   { href: "/#contacto", label: "Contacto" },
@@ -34,7 +33,7 @@ const quickLinks = [
         <a href="/#contacto" class="btn btn-outline">Contactar a Svelpy</a>
       </div>
 
-      <nav aria-label="Secciones" class="mt-14 border-t border-white/12 pt-8">
+      <nav aria-label="Secciones" class="mt-14 pt-4">
         <ul class="flex flex-wrap gap-x-8 gap-y-3 text-lg">
           {
             quickLinks.map((link) => (

@@ -30,7 +30,7 @@ const channels = [
 ];
 
 const fieldClass =
-  "w-full rounded-lg border border-white/15 bg-primary-800 px-4 py-3 text-base text-white placeholder:text-primary-400 outline-none transition-colors focus:border-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
+  "w-full rounded-lg bg-primary-800 px-4 py-3 text-base text-white placeholder:text-primary-400 outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
 const labelClass = "mb-2 block text-base font-medium text-white";
 ---
 
@@ -68,7 +68,7 @@ const labelClass = "mb-2 block text-base font-medium text-white";
                   {...(channel.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  class="group flex h-12 items-center justify-center gap-3 rounded-full border border-white/30 font-semibold text-white transition-colors hover:border-white lg:inline-flex lg:h-auto lg:justify-start lg:rounded-none lg:border-0 lg:text-lg lg:font-normal"
+                  class="group flex h-12 items-center justify-center gap-3 rounded-full bg-white/10 font-semibold text-white transition-colors hover:bg-white/15 lg:inline-flex lg:h-auto lg:justify-start lg:rounded-none lg:bg-transparent lg:text-lg lg:font-normal"
                 >
                   <channel.icon class="size-5 shrink-0 text-secondary" />
                   <span class="lg:sr-only">

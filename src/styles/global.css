@@ -218,14 +218,13 @@
     }
   }
 
-  /* Contorno claro, sobre ciruela */
+  /* Relleno translúcido claro, sobre ciruela */
   .btn-outline {
-    border-color: rgb(255 255 255 / 0.32);
+    background-color: rgb(255 255 255 / 0.1);
     color: var(--color-neutral);
 
     &:hover {
-      border-color: var(--color-neutral);
-      background-color: rgb(255 255 255 / 0.06);
+      background-color: rgb(255 255 255 / 0.17);
     }
   }
 
@@ -239,14 +238,13 @@
     }
   }
 
-  /* Contorno ciruela, sobre papel */
+  /* Relleno translúcido ciruela, sobre papel */
   .btn-outline-dark {
-    border-color: rgb(42 24 45 / 0.35);
+    background-color: rgb(42 24 45 / 0.08);
     color: var(--color-primary-900);
 
     &:hover {
-      border-color: var(--color-primary-900);
-      background-color: rgb(42 24 45 / 0.05);
+      background-color: rgb(42 24 45 / 0.15);
     }
   }
 
