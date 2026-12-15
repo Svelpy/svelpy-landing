@@ -4,12 +4,24 @@
 // variant "dark": para fondos claros (exteriores ciruela #2A182D, interiores naranja #FF4724)
 // variant "light": para fondos oscuros (exteriores naranja, interiores blancos)
 // variant "auto": "dark" en modo claro y "light" en modo oscuro
+// variant "white": todo blanco, como Svelpy_Logo_BlancoPuro (sobre naranja)
 interface Props {
-  variant?: "light" | "dark" | "auto";
+  variant?: "light" | "dark" | "auto" | "white";
+  // "open" o "close": solo el corchete "<" o ">", recortado a su tamaño
+  part?: "full" | "open" | "close";
   class?: string;
+  // Clases de cada corchete, para moverlos por separado
+  openClass?: string;
+  closeClass?: string;
 }
 
-const { variant = "auto", class: className = "size-10" } = Astro.props;
+const {
+  variant = "auto",
+  part = "full",
+  class: className = "size-10",
+  openClass,
+  closeClass,
+} = Astro.props;
 
 const strokes = {
   dark: { inner: "stroke-secondary", outer: "stroke-plum-900" },
@@ -18,18 +30,40 @@ const strokes = {
     inner: "stroke-secondary dark:stroke-white",
     outer: "stroke-plum-900 dark:stroke-secondary",
   },
+  white: { inner: "stroke-white", outer: "stroke-white" },
 }[variant];
+
+// Recortes: el cuadro completo del isotipo o el de cada corchete (trazos + puntas redondas)
+const viewBox = {
+  full: "84 84 912 912",
+  open: "102 187 494 519",
+  close: "484 377 492 514",
+}[part];
 ---
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="84 84 912 912"
+  viewBox={viewBox}
   fill="none"
   stroke-linecap="round"
   stroke-width="112"
   aria-hidden="true"
   class={className}
 >
-  <path class={strokes.inner} d="M158 465 475 650M601 433 920 615"></path>
-  <path class={strokes.outer} d="M158 465 540 243M920 615 540 835"></path>
+  {
+    part !== "close" && (
+      <g class={openClass}>
+        <path class={strokes.inner} d="M158 465 475 650" />
+        <path class={strokes.outer} d="M158 465 540 243" />
+      </g>
+    )
+  }
+  {
+    part !== "open" && (
+      <g class={closeClass}>
+        <path class={strokes.inner} d="M601 433 920 615" />
+        <path class={strokes.outer} d="M920 615 540 835" />
+      </g>
+    )
+  }
 </svg>

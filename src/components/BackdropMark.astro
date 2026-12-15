@@ -4,6 +4,7 @@
 // Muy tenue, como marca de agua: acompaña sin competir con el contenido.
 // Usa los colores del logo oficial de cada modo (ver IsotipoMark). En oscuro va más tenue:
 // sus trazos blancos al 80 % tapaban los titulares blancos.
+// Al hacer scroll se mueve más lento que el contenido (parallax, animations.ts).
 import IsotipoMark from "./icons/IsotipoMark.astro";
 
 interface Props {
@@ -15,6 +16,7 @@ const { class: className = "" } = Astro.props;
 ---
 
 <div
+  data-backdrop
   aria-hidden="true"
   class:list={["pointer-events-none absolute opacity-80 blur-[6px] select-none dark:opacity-25", className]}
 >

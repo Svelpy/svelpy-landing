@@ -2,6 +2,8 @@
 // Contact.astro — Sección "Contacto"
 import { companyInfo, contact, services, whatsappUrl } from "../data/company";
 import BackdropMark from "./BackdropMark.astro";
+import CheckIcon from "./icons/CheckIcon.astro";
+import IsotipoMark from "./icons/IsotipoMark.astro";
 import MailIcon from "./icons/MailIcon.astro";
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
 
@@ -252,12 +254,23 @@ const labelClass = "mb-2 block text-base font-medium text-ink dark:text-white";
         <div
           class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center md:col-span-2"
         >
+          <!-- El botón cambia de estado (data-state): idle · sending · sent -->
           <button
             id="contact-submit"
             type="submit"
-            class="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-52"
+            data-state="idle"
+            class="group/submit btn btn-primary w-full disabled:cursor-wait sm:w-auto sm:min-w-52"
           >
-            Enviar consulta
+            <!-- Enviando: los corchetes del isotipo, en blanco como el logo BlancoPuro, se abren y se cierran -->
+            <IsotipoMark
+              variant="white"
+              class="hidden size-6 shrink-0 overflow-visible group-data-[state=sending]/submit:block"
+              openClass="animate-bracket-open motion-reduce:animate-none"
+              closeClass="animate-bracket-close motion-reduce:animate-none"
+            />
+            <!-- Enviada: marca de confirmación -->
+            <CheckIcon class="hidden size-5 shrink-0 group-data-[state=sent]/submit:block group-data-[state=sent]/submit:animate-pop-in motion-reduce:animate-none" />
+            <span data-submit-label>Enviar consulta</span>
           </button>
         </div>
 
@@ -280,14 +293,24 @@ const labelClass = "mb-2 block text-base font-medium text-ink dark:text-white";
   const status =
     document.querySelector<HTMLParagraphElement>("#contact-status");
 
+  const label = submitButton?.querySelector<HTMLSpanElement>("[data-submit-label]");
+  const defaultLabel = label?.textContent ?? "Enviar consulta";
+  let resetTimer: number | undefined;
+
+  const setButton = (state: "idle" | "sending" | "sent", text: string) => {
+    if (!submitButton || !label) return;
+    submitButton.dataset.state = state;
+    label.textContent = text;
+  };
+
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     if (!submitButton || !status) return;
 
-    const defaultButtonText = submitButton.textContent;
+    window.clearTimeout(resetTimer);
     submitButton.disabled = true;
-    submitButton.textContent = "Enviando…";
+    setButton("sending", "Enviando…");
     status.textContent = "Enviando tu consulta…";
     status.className = "min-h-6 text-base text-body dark:text-plum-300 md:col-span-2";
 
@@ -301,18 +324,21 @@ const labelClass = "mb-2 block text-base font-medium text-ink dark:text-white";
       if (!response.ok) throw new Error("No se pudo enviar el formulario");
 
       form.reset();
+      setButton("sent", "Consulta enviada");
+      // Después de unos segundos el botón vuelve a su texto normal
+      resetTimer = window.setTimeout(() => setButton("idle", defaultLabel), 4000);
       status.textContent =
         "Consulta enviada. Te responderemos pronto para agendar la reunión.";
       status.className =
         "min-h-6 text-base font-semibold text-ink dark:text-white md:col-span-2";
     } catch {
+      setButton("idle", defaultLabel);
       const email = form.dataset.email;
       status.innerHTML = `La consulta no se envió. Vuelve a intentarlo o escríbenos a <a class="link" href="mailto:${email}">${email}</a>.`;
       status.className =
         "min-h-6 text-base font-semibold text-secondary-700 dark:text-secondary-400 md:col-span-2";
     } finally {
       submitButton.disabled = false;
-      submitButton.textContent = defaultButtonText;
     }
   });
 </script>

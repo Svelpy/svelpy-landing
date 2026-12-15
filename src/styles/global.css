@@ -61,6 +61,31 @@
     }
   }
 
+  /* Botón de enviar: los corchetes del isotipo se abren y se cierran mientras espera.
+     Se separan sobre la diagonal que une los dos corchetes (en unidades del viewBox). */
+  --animate-bracket-open: bracket-open 0.9s ease-in-out infinite;
+  --animate-bracket-close: bracket-close 0.9s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @keyframes bracket-open {
+    50% {
+      translate: -135px -66px;
+    }
+  }
+
+  @keyframes bracket-close {
+    50% {
+      translate: 135px 66px;
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+  }
+
   /* Ciruela Svelpy: la paleta oscura de la marca, base del modo oscuro */
   --color-plum-950: #211224; /* secciones alternas y footer */
   --color-plum-900: #2a182d; /* fondo principal */
@@ -275,16 +300,44 @@
   }
 }
 
+/* Cambio de tema (ThemeToggle): el tema nuevo crece en un círculo desde el botón.
+   Se quita el fundido por defecto de la View Transition y, mientras dura, las
+   transiciones CSS, para que lo nuevo aparezca ya con sus colores finales. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
 /* Animación de entrada del hero (GSAP). Solo oculta contenido cuando hay JS
    y el usuario no pidió reducir el movimiento. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-hero-title] {
+  .js [data-hero-title],
+  .js [data-stroke] {
     visibility: hidden;
   }
 
-  .js [data-hero-fade],
-  .js [data-mark] {
+  .js [data-hero-fade] {
     opacity: 0;
+  }
+
+  /* Red de seguridad: si el script de la animación no llega a correr, el hero se
+     muestra igual a los 3 s. El script la desactiva apenas arranca (data-animated). */
+  .js #hero:not([data-animated]) :is([data-hero-title], [data-stroke], [data-hero-fade]) {
+    animation: hero-failsafe 0s 3s forwards;
+  }
+}
+
+@keyframes hero-failsafe {
+  to {
+    visibility: visible;
+    opacity: 1;
   }
 }
 

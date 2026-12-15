@@ -1,6 +1,7 @@
 ---
 // ThemeToggle.astro — Cambia entre modo claro y oscuro.
 // La clase "dark" la pone el script de BaseHead antes de pintar; aquí solo se alterna y se guarda.
+// El cambio se revela en un círculo desde el botón (estilos de la transición en global.css).
 interface Props {
   class?: string;
 }
@@ -70,10 +71,41 @@ const { class: className = "" } = Astro.props;
 
   apply(root.classList.contains("dark"));
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // El tema nuevo se revela en un círculo que crece desde el botón (View Transitions).
+  // Sin soporte o con movimiento reducido, el cambio es inmediato.
+  const switchTheme = (toggle: HTMLButtonElement, dark: boolean) => {
+    if (typeof document.startViewTransition !== "function" || reducedMotion.matches) {
+      apply(dark);
+      return;
+    }
+
+    // Sin transiciones CSS durante el cambio, para que lo nuevo aparezca ya terminado
+    root.classList.add("theme-switching");
+    const transition = document.startViewTransition(() => apply(dark));
+
+    transition.ready.then(() => {
+      const box = toggle.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        {
+          duration: 600,
+          easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      );
+    });
+    transition.finished.finally(() => root.classList.remove("theme-switching"));
+  };
+
   toggles.forEach((toggle) => {
     toggle.addEventListener("click", () => {
       const dark = !root.classList.contains("dark");
-      apply(dark);
+      switchTheme(toggle, dark);
       try {
         localStorage.setItem("theme", dark ? "dark" : "light");
       } catch {}

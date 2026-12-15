@@ -1,15 +1,19 @@
 ---
-// Hero.astro — Titular + isotipo a gran escala
+// Hero.astro — Titular + isotipo a gran escala.
+// Al cargar, el titular se escribe letra por letra y sus migajas arman el isotipo (animations.ts).
 import { hero, whatsappUrl } from "../data/company";
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
 ---
 
 <section id="hero" class="relative overflow-hidden bg-white dark:bg-plum-900 pt-20 pb-16 md:pt-36 md:pb-24">
   <div class="hero-grid container-page">
-    <!-- Isotipo: el corchete "<" y el ">" se cierran al cargar la página.
+    <!-- Isotipo: se arma con las migajas que saltan del titular al escribirse
+         (animations.ts). Cada trazo nace en el vértice de su corchete. Después, con
+         el mouse, cada corchete (data-bracket) se mueve apenas hacia el cursor.
          Colores del logo oficial: claro = exteriores ciruela e interiores naranja;
          oscuro = exteriores naranja e interiores blancos. -->
     <svg
+      data-hero-mark
       class="hero-mark"
       viewBox="84 84 912 912"
       fill="none"
@@ -17,13 +21,13 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
       stroke-width="112"
       aria-hidden="true"
     >
-      <g data-mark="open">
-        <path class="stroke-secondary dark:stroke-white" d="M158 465 475 650"></path>
-        <path class="stroke-plum-900 dark:stroke-secondary" d="M158 465 540 243"></path>
+      <g data-bracket="open">
+        <path data-stroke="open" class="stroke-secondary dark:stroke-white" d="M158 465 475 650"></path>
+        <path data-stroke="open" class="stroke-plum-900 dark:stroke-secondary" d="M158 465 540 243"></path>
       </g>
-      <g data-mark="close">
-        <path class="stroke-secondary dark:stroke-white" d="M601 433 920 615"></path>
-        <path class="stroke-plum-900 dark:stroke-secondary" d="M920 615 540 835"></path>
+      <g data-bracket="close">
+        <path data-stroke="close" class="stroke-secondary dark:stroke-white" d="M920 615 601 433"></path>
+        <path data-stroke="close" class="stroke-plum-900 dark:stroke-secondary" d="M920 615 540 835"></path>
       </g>
     </svg>
 
@@ -51,6 +55,10 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
     </div>
   </div>
 
+  <!-- Capa de la animación de entrada: cursor de escritura y migajas (las crea animations.ts) -->
+  <div data-hero-crumbs class="pointer-events-none absolute inset-0 z-2" aria-hidden="true">
+    <span data-hero-caret class="absolute top-0 left-0 rounded-full bg-secondary opacity-0"></span>
+  </div>
 </section>
 
 <style>
