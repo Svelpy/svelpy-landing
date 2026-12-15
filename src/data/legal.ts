@@ -173,7 +173,7 @@ export const termsOfService: LegalPage = {
 
 export const cookiesPolicy: LegalPage = {
   title: "Política de Cookies",
-  lastUpdated: "13 de mayo de 2025",
+  lastUpdated: "15 de diciembre de 2026",
   intro:
     "Este sitio web utiliza cookies para mejorar tu experiencia de navegación. A continuación te explicamos qué son las cookies, cuáles usamos y cómo puedes gestionarlas.",
   sections: [
@@ -188,24 +188,24 @@ export const cookiesPolicy: LegalPage = {
     {
       title: "2. Tipos de Cookies que Usamos",
       content: [
-        "Cookies esenciales: necesarias para el funcionamiento básico del sitio (sesión, seguridad). No pueden desactivarse.",
-        "Cookies de análisis: utilizadas por Google Analytics para medir el tráfico y comportamiento de los usuarios de forma anónima.",
-        "Cookies de preferencias: guardan tus preferencias de idioma y configuración de navegación.",
+        "Preferencias guardadas en tu navegador: recordamos si elegiste el modo claro u oscuro y tu decisión sobre las cookies de análisis. Se guardan en el almacenamiento local de tu navegador, no se envían a nuestros servidores y son necesarias para que el sitio funcione como esperas.",
+        "Cookies de análisis: utilizadas por Google Analytics para medir el tráfico y el uso del sitio de forma agregada. Solo se activan si las aceptas en el aviso de cookies.",
         "No utilizamos cookies de publicidad ni de rastreo para terceros.",
       ],
     },
     {
       title: "3. Cookies Específicas que Utilizamos",
       content: [
-        "_ga, _gid, _gat — Google Analytics: análisis de tráfico anónimo. Duración: hasta 2 años.",
-        "svelpy_session — Sesión interna. Duración: hasta el cierre de sesión o 24 horas.",
-        "svelpy_prefs — Preferencias de usuario. Duración: 30 días.",
+        "_ga, _ga_* — Google Analytics: análisis de tráfico. Duración: hasta 2 años. Solo con tu consentimiento.",
+        "theme — Preferencia de modo claro u oscuro (almacenamiento local). Se conserva hasta que la borres.",
+        "cookie-consent — Tu decisión sobre las cookies de análisis (almacenamiento local). Se conserva hasta que la borres.",
       ],
     },
     {
       title: "4. Cómo Gestionar tus Cookies",
       content: [
-        "Puedes configurar tu navegador para rechazar todas las cookies o para que te avise cuando se envíe una cookie.",
+        "Al entrar por primera vez te mostramos un aviso para aceptar o rechazar las cookies de análisis. Puedes cambiar tu decisión cuando quieras desde el enlace \"Preferencias de cookies\" al pie de la página.",
+        "También puedes configurar tu navegador para rechazar todas las cookies o para que te avise cuando se envíe una cookie.",
         "Chrome: Configuración → Privacidad y seguridad → Cookies y otros datos de sitios.",
         "Firefox: Opciones → Privacidad y seguridad → Cookies y datos del sitio.",
         "Safari: Preferencias → Privacidad → Administrar datos del sitio.",

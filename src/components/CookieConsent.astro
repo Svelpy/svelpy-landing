@@ -1,0 +1,129 @@
+---
+// CookieConsent.astro — Aviso de cookies de análisis.
+// Google Analytics solo se carga después de que la persona acepta. La elección se
+// guarda en localStorage ("cookie-consent": "accepted" | "rejected") y el enlace
+// "Preferencias de cookies" del footer vuelve a abrir el aviso.
+// Si no hay PUBLIC_GA_ID (o no es producción) no se pinta nada: no hay cookies que pedir.
+const gaId = import.meta.env.PUBLIC_GA_ID;
+const enabled = Boolean(import.meta.env.PROD && gaId);
+---
+
+{
+  enabled && (
+    <div
+      id="cookie-consent"
+      data-ga-id={gaId}
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="cookie-consent-title"
+      aria-describedby="cookie-consent-text"
+      hidden
+      class="fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-line bg-white p-5 shadow-[0_8px_40px_rgb(0_0_0/0.12)] sm:right-auto sm:left-6 sm:max-w-md dark:border-plum-700 dark:bg-plum-800 dark:shadow-[0_8px_40px_rgb(0_0_0/0.4)]"
+    >
+      <p id="cookie-consent-title" class="type-title text-lg text-ink dark:text-white">
+        ¿Nos dejas medir las visitas?
+      </p>
+      <p id="cookie-consent-text" class="mt-2 text-base leading-relaxed text-body dark:text-plum-300">
+        Usamos Google Analytics para saber cómo se usa el sitio. Sus cookies solo se activan si
+        las aceptas. Más detalles en la{" "}
+        <a href="/cookies" class="link text-ink dark:text-white">política de cookies</a>.
+      </p>
+      <div class="mt-5 flex gap-3">
+        <button type="button" data-consent="accepted" class="btn btn-primary btn-sm flex-1">
+          Aceptar
+        </button>
+        <button
+          type="button"
+          data-consent="rejected"
+          class="btn btn-outline btn-sm flex-1 dark:border-plum-600 dark:bg-transparent dark:text-white dark:hover:border-white"
+        >
+          Rechazar
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  const STORAGE_KEY = "cookie-consent";
+  const banner = document.querySelector<HTMLElement>("#cookie-consent");
+
+  const readChoice = () => {
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  const saveChoice = (choice: string) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, choice);
+    } catch {}
+  };
+
+  let analyticsLoaded = false;
+
+  const loadAnalytics = (gaId: string) => {
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    const w = window as typeof window & { dataLayer: unknown[]; gtag: (...args: unknown[]) => void };
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function gtag() {
+      // gtag espera el objeto `arguments`, no un array
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer.push(arguments);
+    };
+    w.gtag("js", new Date());
+    w.gtag("config", gaId, { anonymize_ip: true });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.append(script);
+  };
+
+  // Al rechazar después de haber aceptado, se borran las cookies _ga del dominio
+  const clearAnalyticsCookies = () => {
+    const domains = ["", location.hostname, `.${location.hostname.replace(/^www\./, "")}`];
+    document.cookie
+      .split(";")
+      .map((cookie) => cookie.split("=")[0].trim())
+      .filter((name) => name.startsWith("_ga") || name === "_gid" || name === "_gat")
+      .forEach((name) =>
+        domains.forEach((domain) => {
+          document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+        }),
+      );
+  };
+
+  if (banner) {
+    const gaId = banner.dataset.gaId ?? "";
+    const choice = readChoice();
+
+    if (choice === "accepted") loadAnalytics(gaId);
+    else if (choice !== "rejected") banner.hidden = false;
+
+    banner.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const value = button.dataset.consent ?? "rejected";
+        const hadAccepted = readChoice() === "accepted";
+        saveChoice(value);
+        banner.hidden = true;
+        if (value === "accepted") loadAnalytics(gaId);
+        else if (hadAccepted) {
+          clearAnalyticsCookies();
+          // gtag ya está cargado en esta visita: se recarga para descargarlo del todo
+          location.reload();
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-cookie-preferences]").forEach((trigger) =>
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        banner.hidden = false;
+        banner.querySelector<HTMLButtonElement>("[data-consent]")?.focus();
+      }),
+    );
+  }
+</script>
