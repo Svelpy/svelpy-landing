@@ -2,6 +2,7 @@
 // BackdropMark.astro — Isotipo grande y desenfocado de fondo, cortado por el borde de la pantalla.
 // Va detrás del contenido: la sección debe ser `relative overflow-hidden` y su contenedor `relative`.
 // Muy tenue, como marca de agua: acompaña sin competir con el contenido.
+// En modo oscuro los trazos exteriores pasan a ciruela medio para no quedar grises.
 import IsotipoMark from "./icons/IsotipoMark.astro";
 
 interface Props {
@@ -14,7 +15,11 @@ const { class: className = "" } = Astro.props;
 
 <div
   aria-hidden="true"
-  class:list={["pointer-events-none absolute opacity-80 blur-[6px] select-none", className]}
+  class:list={["pointer-events-none absolute opacity-80 blur-[6px] select-none dark:opacity-60", className]}
 >
-  <IsotipoMark variant="dark" class="size-full" />
+  <IsotipoMark
+    variant="auto"
+    class="size-full"
+    outerClass="stroke-plum-900 dark:stroke-plum-600"
+  />
 </div>

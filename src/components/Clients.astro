@@ -1,61 +1,95 @@
 ---
-// Clients.astro — Logos de clientes en sus colores reales
+// Clients.astro — Carrusel de logos de clientes sobre una banda de color
+// Modo claro: banda naranja. Modo oscuro: ciruela algo más claro que el fondo (el naranja chocaba).
+// Los logos van en blanco (una sola tinta, sin sus colores) con filtros CSS.
+// El carrusel es solo CSS: la fila se repite dos veces y se desplaza la mitad de su
+// ancho en bucle (animación `marquee` en global.css), así el salto no se nota.
 import { clients } from "../data/company";
 
 // Cada logo tiene proporciones y márgenes distintos: se ajusta uno por uno
 // para que los tres se vean del mismo peso.
 const logoSizes: Record<string, string> = {
-  dulcevizzio: "h-[min(4rem,17vw)] w-auto md:h-28",
-  pinodo: "w-[min(8rem,35vw)] md:w-60",
-  tupaclub: "w-[min(6.5rem,24vw)] md:w-48",
+  dulcevizzio: "h-[min(4rem,17vw)] w-auto md:h-24",
+  pinodo: "w-[min(8rem,35vw)] md:w-52",
+  tupaclub: "w-[min(6.5rem,24vw)] md:w-40",
 };
+
+// Con solo tres clientes una fila no cubre una pantalla ancha: se repiten dentro
+// de cada copia para que nunca quede un hueco al desplazarse.
+const REPEAT = 3;
+const row = Array.from({ length: REPEAT }, () => clients).flat();
 ---
 
 <section
-  class="bg-mist py-12 md:py-16"
+  class="overflow-hidden bg-secondary-600 py-12 dark:bg-plum-800 md:py-16"
   aria-labelledby="clientes-titulo"
 >
   <div class="container-page">
     <h2
       id="clientes-titulo"
-      class="type-title text-center text-lg text-ink md:text-2xl"
+      class="type-title text-center text-lg text-white md:text-2xl"
     >
       Ya trabajan con software de Svelpy
     </h2>
+  </div>
 
-    <ul
-      class="mx-auto mt-8 grid max-w-4xl grid-cols-3 md:mt-10"
+  <!-- Bordes que se desvanecen para que los logos entren y salgan suavemente -->
+  <div
+    class="mt-8 mask-x-from-85% mask-x-to-100% md:mt-10"
+  >
+    <div
+      class="flex w-max animate-marquee hover:[animation-play-state:paused] has-focus-visible:[animation-play-state:paused] motion-reduce:animate-none"
     >
       {
-        clients.map((client) => {
-          const logo = (
-            <img
-              src={client.logo}
-              alt={client.name}
-              class:list={["max-w-none", logoSizes[client.id] ?? "w-24 md:w-44"]}
-              loading="lazy"
-              decoding="async"
-            />
-          );
-          return (
-            <li class="flex h-20 items-center justify-center md:h-32">
-              {client.redirect ? (
-                <a
-                  href={client.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${client.name} (se abre en una pestaña nueva)`}
-                  class="transition-opacity hover:opacity-80"
+        [0, 1].map((copy) => (
+          <ul
+            class="flex shrink-0 items-center"
+            aria-hidden={copy === 1 ? "true" : undefined}
+          >
+            {row.map((client, index) => {
+              // En la primera copia solo el primer juego es accesible; el resto es decorado
+              const decorative = copy === 1 || index >= clients.length;
+              const logo = (
+                <img
+                  src={client.logo}
+                  alt={decorative ? "" : client.name}
+                  class:list={[
+                    "max-w-none brightness-0 invert",
+                    logoSizes[client.id] ?? "w-24 md:w-40",
+                  ]}
+                  loading="lazy"
+                  decoding="async"
+                />
+              );
+              return (
+                <li
+                  class="flex h-20 shrink-0 items-center justify-center px-8 md:h-28 md:px-14"
+                  aria-hidden={decorative && copy === 0 ? "true" : undefined}
                 >
-                  {logo}
-                </a>
-              ) : (
-                logo
-              )}
-            </li>
-          );
-        })
+                  {client.redirect ? (
+                    <a
+                      href={client.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={
+                        decorative
+                          ? undefined
+                          : `${client.name} (se abre en una pestaña nueva)`
+                      }
+                      tabindex={decorative ? -1 : undefined}
+                      class="block rounded-lg transition-opacity hover:opacity-75 focus-visible:outline-white"
+                    >
+                      {logo}
+                    </a>
+                  ) : (
+                    logo
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ))
       }
-    </ul>
+    </div>
   </div>
 </section>

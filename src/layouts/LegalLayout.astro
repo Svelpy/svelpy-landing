@@ -4,6 +4,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Logo from "../components/Logo.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 import { companyInfo } from "../data/company";
 import "../styles/global.css";
 
@@ -27,14 +28,21 @@ const {
       noindex
     />
   </head>
-  <body class="overflow-x-hidden bg-white font-sans text-body">
+  <body class="overflow-x-hidden bg-white font-sans text-body dark:bg-plum-900 dark:text-plum-300">
     <!-- Nav mínima (sobre el encabezado de cada página) -->
     <header class="absolute inset-x-0 top-0 z-50">
       <div class="container-page flex h-16 items-center justify-between md:h-18">
         <a href="/" aria-label={`${companyInfo.name} — inicio`}>
-          <Logo variant="dark" class="h-7 w-auto md:h-8" />
+          <Logo variant="auto" class="h-7 w-auto md:h-8" />
         </a>
-        <a href="/" class="btn btn-outline btn-sm">Volver al inicio</a>
+        <div class="flex items-center gap-2">
+          <ThemeToggle />
+          <a
+            href="/"
+            class="btn btn-outline btn-sm dark:border-plum-700 dark:bg-transparent dark:text-white dark:hover:border-white"
+            >Volver al inicio</a
+          >
+        </div>
       </div>
     </header>
 

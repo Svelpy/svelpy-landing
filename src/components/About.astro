@@ -11,28 +11,28 @@ const pillars = [
 
 <section
   id="nosotros"
-  class="relative bg-white overflow-hidden pt-20 pb-14 md:pt-28 md:pb-16"
+  class="relative bg-white dark:bg-plum-900 overflow-hidden pt-20 pb-14 md:pt-28 md:pb-16"
   aria-labelledby="nosotros-title"
 >
   <BackdropMark
     class="top-[-18vw] left-[-48vw] size-[125vw] lg:top-[-12vw] lg:left-[-24vw] lg:size-[62vw]"
   />
   <div class="container-page relative">
-    <h2 id="nosotros-title" class="type-heading text-ink">
+    <h2 id="nosotros-title" class="type-heading text-ink dark:text-white">
       Nosotros
     </h2>
 
-    <p class="mt-5 max-w-[22em] text-2xl leading-snug font-medium tracking-[-0.015em] text-ink md:mt-10 lg:text-4xl lg:leading-[1.2]">
+    <p class="mt-5 max-w-[22em] text-2xl leading-snug font-medium tracking-[-0.015em] text-ink dark:text-white md:mt-10 lg:text-4xl lg:leading-[1.2]">
       {companyInfo.about}
     </p>
 
-    <dl class="mt-10 grid gap-9 rounded-2xl border border-line bg-white/60 px-6 py-8 backdrop-blur-2xl md:grid-cols-2 md:px-8 lg:mt-20 lg:gap-16 lg:rounded-3xl lg:p-10">
+    <dl class="mt-10 grid gap-9 rounded-2xl border border-line bg-white/60 dark:border-plum-800 dark:bg-plum-900/60 px-6 py-8 backdrop-blur-2xl md:grid-cols-2 md:px-8 lg:mt-20 lg:gap-16 lg:rounded-3xl lg:p-10">
       {pillars.map((pillar) => (
         <div>
-          <dt class="type-title text-xl text-ink">
+          <dt class="type-title text-xl text-ink dark:text-white">
             {pillar.label}
           </dt>
-          <dd class="mt-3 max-w-136 leading-relaxed text-body lg:mt-4">
+          <dd class="mt-3 max-w-136 leading-relaxed text-body dark:text-plum-300 lg:mt-4">
             {pillar.text}
           </dd>
         </div>

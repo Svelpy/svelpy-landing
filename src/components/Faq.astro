@@ -7,7 +7,7 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
 
 <section
   id="preguntas"
-  class="bg-mist pt-6 pb-24 md:pt-12 md:pb-32"
+  class="bg-mist dark:bg-plum-950 pt-6 pb-24 md:pt-12 md:pb-32"
   aria-labelledby="preguntas-title"
 >
   <div class="container-page">
@@ -16,24 +16,24 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
     >
       <!-- En escritorio esta columna queda fija; en móvil la ayuda va al final -->
       <div class="contents lg:sticky lg:top-28 lg:block lg:self-start">
-        <h2 id="preguntas-title" class="type-heading text-ink">
+        <h2 id="preguntas-title" class="type-heading text-ink dark:text-white">
           Preguntas frecuentes
         </h2>
 
         <div class="order-last lg:mt-8">
-          <p class="text-body">¿Tienes otra pregunta?</p>
+          <p class="text-body dark:text-plum-300">¿Tienes otra pregunta?</p>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-dark mt-4 w-full sm:w-auto"
+            class="btn btn-dark mt-4 w-full dark:bg-white dark:text-plum-900 dark:hover:bg-plum-200 sm:w-auto"
           >
             <WhatsappIcon class="size-5" />
             Escribir por WhatsApp
           </a>
-          <p class="mt-4 text-base text-muted">
+          <p class="mt-4 text-base text-muted dark:text-plum-400">
             O escríbenos a
-            <a href={`mailto:${companyInfo.email}`} class="link text-ink"
+            <a href={`mailto:${companyInfo.email}`} class="link text-ink dark:text-white"
               >{companyInfo.email}</a
             >
           </p>
@@ -45,17 +45,17 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
           faqs.map((faq) => (
             <details
               name="preguntas"
-              class="faq-item group rounded-xl px-3 transition-colors open:bg-white md:px-5"
+              class="faq-item group rounded-xl px-3 transition-colors open:bg-white dark:open:bg-plum-900 md:px-5"
             >
               <summary class="flex cursor-pointer items-start justify-between gap-6 py-5 text-left md:py-6">
-                <span class="type-title text-lg text-ink md:text-xl">
+                <span class="type-title text-lg text-ink dark:text-white md:text-xl">
                   {faq.question}
                 </span>
-                <span class="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-white">
+                <span class="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-white dark:bg-white/10 dark:text-white dark:group-open:bg-white dark:group-open:text-plum-900">
                   <PlusIcon class="size-4" />
                 </span>
               </summary>
-              <p data-faq-content class="max-w-152 pb-6 leading-relaxed text-body">
+              <p data-faq-content class="max-w-152 pb-6 leading-relaxed text-body dark:text-plum-300">
                 {faq.answer}
               </p>
             </details>

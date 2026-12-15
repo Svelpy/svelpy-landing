@@ -6,7 +6,7 @@ import SectionHeading from "./SectionHeading.astro";
 
 <section
   id="servicios"
-  class="bg-white pt-20 pb-20 md:pt-28 md:pb-28"
+  class="bg-white dark:bg-plum-900 pt-20 pb-20 md:pt-28 md:pb-28"
   aria-labelledby="servicios-title"
 >
   <div class="container-page">
@@ -20,19 +20,19 @@ import SectionHeading from "./SectionHeading.astro";
     <ul class="mt-14 md:mt-20">
       {services.map((service) => (
         <li class="grid gap-3 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-12 md:py-10">
-          <h3 class="type-title text-2xl text-ink md:text-3xl">
+          <h3 class="type-title text-2xl text-ink dark:text-white md:text-3xl">
             {service.title}
           </h3>
           <div class="max-w-xl">
-            <p class="leading-relaxed text-body">{service.description}</p>
+            <p class="leading-relaxed text-body dark:text-plum-300">{service.description}</p>
           </div>
         </li>
       ))}
     </ul>
 
-    <p class="mt-10 text-body">
+    <p class="mt-10 text-body dark:text-plum-300">
       ¿Tu idea no encaja en ninguna de estas?
-      <a href="#contacto" class="link text-ink">
+      <a href="#contacto" class="link text-ink dark:text-white">
         Cuéntanos qué necesitas
       </a>
     </p>

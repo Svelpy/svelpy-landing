@@ -14,22 +14,26 @@ const quickLinks = [
   title="Página no encontrada"
   description="La página que buscas no existe en Svelpy."
 >
-  <section class="flex min-h-svh items-center bg-white pt-28 pb-20">
+  <section class="flex min-h-svh items-center bg-white pt-28 pb-20 dark:bg-plum-900">
     <div class="container-page">
-      <IsotipoMark variant="dark" class="size-16" />
+      <IsotipoMark variant="auto" class="size-16" />
 
-      <h1 class="type-display mt-10 text-[clamp(2.5rem,1rem+5vw,4.5rem)] text-ink">
+      <h1 class="type-display mt-10 text-[clamp(2.5rem,1rem+5vw,4.5rem)] text-ink dark:text-white">
         Esta página no existe
       </h1>
 
-      <p class="mt-6 max-w-120 text-lg leading-relaxed text-body">
+      <p class="mt-6 max-w-120 text-lg leading-relaxed text-body dark:text-plum-300">
         Puede que el enlace esté mal escrito o que la página se haya movido.
         Vuelve al inicio o elige una sección.
       </p>
 
       <div class="mt-10 flex flex-col gap-3 sm:flex-row">
         <a href="/" class="btn btn-primary">Volver al inicio</a>
-        <a href="/#contacto" class="btn btn-outline">Contactar a Svelpy</a>
+        <a
+          href="/#contacto"
+          class="btn btn-outline dark:border-plum-700 dark:bg-transparent dark:text-white dark:hover:border-white"
+          >Contactar a Svelpy</a
+        >
       </div>
 
       <nav aria-label="Secciones" class="mt-14 pt-4">
@@ -37,7 +41,7 @@ const quickLinks = [
           {
             quickLinks.map((link) => (
               <li>
-                <a href={link.href} class="link text-ink">
+                <a href={link.href} class="link text-ink dark:text-white">
                   {link.label}
                 </a>
               </li>

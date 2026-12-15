@@ -1,5 +1,6 @@
 ---
 // Pestaña flotante de WhatsApp, pegada al borde derecho.
+// Modo claro: naranja con el ícono blanco, como el botón principal. Modo oscuro: ciruela con el ícono naranja.
 // Se oculta en Contacto, que ya ofrece WhatsApp y donde taparía el formulario.
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
 import { whatsappUrl } from "../data/company";
@@ -10,14 +11,14 @@ import { whatsappUrl } from "../data/company";
   href={whatsappUrl}
   target="_blank"
   rel="noopener noreferrer"
-  class="group fixed right-0 bottom-6 z-40 flex h-14 w-13 items-center justify-center rounded-l-xl border border-r-0 border-line bg-white text-secondary shadow-[0_4px_20px_rgb(0_0_0/0.08)] transition-[color,translate,visibility] duration-300 data-hidden:invisible data-hidden:translate-x-full motion-reduce:transition-none hover:text-secondary-700 focus-visible:-outline-offset-4 focus-visible:outline-ink md:w-14"
+  class="group fixed right-0 bottom-6 z-40 flex h-14 w-13 items-center justify-center rounded-l-xl border border-r-0 border-transparent bg-secondary-600 text-white shadow-[0_4px_20px_rgb(0_0_0/0.08)] transition-[color,background-color,translate,visibility] duration-300 data-hidden:invisible data-hidden:translate-x-full motion-reduce:transition-none hover:bg-secondary-700 focus-visible:-outline-offset-4 focus-visible:outline-white md:w-14 dark:border-plum-700 dark:bg-plum-800 dark:text-secondary dark:shadow-[0_4px_20px_rgb(0_0_0/0.35)] dark:hover:bg-plum-800 dark:hover:text-secondary-400"
   aria-label="Escribir por WhatsApp"
 >
   <WhatsappIcon class="size-7" />
 
   <!-- Tooltip que aparece al hacer hover -->
   <span
-    class="pointer-events-none absolute right-full mr-3 hidden rounded-full bg-ink px-4 py-2 text-sm font-semibold whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
+    class="pointer-events-none absolute right-full mr-3 hidden rounded-full bg-ink px-4 py-2 text-sm font-semibold whitespace-nowrap text-white dark:bg-white dark:text-plum-900 opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
   >
     Escribir por WhatsApp
   </span>

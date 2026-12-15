@@ -1,6 +1,7 @@
 ---
 //Navigation.astro
 import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 const navItems = [
   { href: "#servicios", label: "Servicios" },
@@ -12,14 +13,14 @@ const navItems = [
 <header
   id="site-header"
   data-scrolled="false"
-  class="fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 data-[scrolled=true]:bg-white/90 data-[scrolled=true]:backdrop-blur-lg"
+  class="fixed inset-x-0 top-0 z-50 transition-[background-color] duration-300 data-[scrolled=true]:bg-white/90 data-[scrolled=true]:backdrop-blur-lg dark:data-[scrolled=true]:bg-plum-900/90"
 >
   <nav
     class="container-page flex h-16 items-center justify-between gap-6 md:h-18"
     aria-label="Principal"
   >
     <a href="#hero" class="shrink-0" aria-label="Svelpy, ir al inicio">
-      <Logo variant="dark" class="h-7 w-auto md:h-8" />
+      <Logo variant="auto" class="h-7 w-auto md:h-8" />
     </a>
 
     <ul class="hidden items-center gap-1 lg:flex">
@@ -28,7 +29,7 @@ const navItems = [
           <li>
             <a
               href={item.href}
-              class="nav-link relative rounded-md px-3 py-2 text-base font-medium text-muted transition-colors hover:text-ink aria-current:text-ink"
+              class="nav-link relative rounded-md px-3 py-2 text-base font-medium text-muted transition-colors hover:text-ink aria-current:text-ink dark:text-plum-400 dark:hover:text-white dark:aria-current:text-white"
             >
               {item.label}
             </a>
@@ -38,13 +39,14 @@ const navItems = [
     </ul>
 
     <div class="flex items-center gap-2">
+      <ThemeToggle />
       <a href="#contacto" class="btn btn-primary btn-sm hidden sm:inline-flex">
         Agendar reunión
       </a>
       <button
         id="menu-toggle"
         type="button"
-        class="inline-flex size-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-ink/5 lg:hidden"
+        class="inline-flex size-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-ink/5 dark:text-white dark:hover:bg-white/10 lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Abrir menú"
@@ -67,7 +69,7 @@ const navItems = [
 
   <div
     id="mobile-menu"
-    class="hidden h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white md:h-[calc(100dvh-4.5rem)] lg:hidden"
+    class="hidden h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white dark:bg-plum-900 md:h-[calc(100dvh-4.5rem)] lg:hidden"
   >
     <ul class="container-page flex flex-col gap-1 py-4">
       {
@@ -75,7 +77,7 @@ const navItems = [
           <li>
             <a
               href={item.href}
-              class="mobile-link block rounded-lg px-3 py-3 text-lg font-medium text-body transition-colors hover:bg-mist hover:text-ink"
+              class="mobile-link block rounded-lg px-3 py-3 text-lg font-medium text-body transition-colors hover:bg-mist hover:text-ink dark:text-plum-300 dark:hover:bg-plum-950 dark:hover:text-white"
             >
               {item.label}
             </a>

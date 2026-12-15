@@ -21,7 +21,7 @@ const split = layout === "split";
 >
   <h2
     id={id}
-    class="type-heading text-ink"
+    class="type-heading text-ink dark:text-white"
   >
     {title}
   </h2>
@@ -30,7 +30,7 @@ const split = layout === "split";
       <p
         class:list={[
           "max-w-120 text-lg leading-relaxed md:text-xl",
-          "text-muted",
+          "text-muted dark:text-plum-400",
           !split && "mt-6",
         ]}
       >

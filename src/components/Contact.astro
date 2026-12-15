@@ -30,13 +30,13 @@ const channels = [
 ];
 
 const fieldClass =
-  "w-full rounded-lg border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted outline-none transition-colors focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
-const labelClass = "mb-2 block text-base font-medium text-ink";
+  "w-full rounded-lg border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted outline-none transition-colors focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink dark:border-plum-700 dark:bg-plum-950 dark:text-white dark:placeholder:text-plum-400 dark:focus:border-white dark:focus-visible:outline-white";
+const labelClass = "mb-2 block text-base font-medium text-ink dark:text-white";
 ---
 
 <section
   id="contacto"
-  class="relative overflow-hidden bg-white py-16 md:py-32"
+  class="relative overflow-hidden bg-white py-16 dark:bg-plum-900 md:py-32"
   aria-labelledby="contacto-title"
 >
   <BackdropMark class="right-[-50vw] bottom-[10vw] size-[130vw] lg:right-[-20vw] lg:bottom-[-16vw] lg:size-[74vw]" />
@@ -46,16 +46,16 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
     <!-- Información. En móvil el formulario sube y los datos de contacto quedan encima. -->
     <div class="contents lg:block">
       <div>
-        <h2 id="contacto-title" class="type-heading text-ink">
+        <h2 id="contacto-title" class="type-heading text-ink dark:text-white">
           {contact.title}
         </h2>
-        <p class="mt-6 max-w-120 text-lg leading-relaxed text-body md:text-xl">
+        <p class="mt-6 max-w-120 text-lg leading-relaxed text-body dark:text-plum-300 md:text-xl">
           {contact.description}
         </p>
       </div>
 
       <div class="mt-8 lg:mt-12">
-        <h3 class="type-title text-xl text-ink max-lg:sr-only">
+        <h3 class="type-title text-xl text-ink dark:text-white max-lg:sr-only">
           Escríbenos directo
         </h3>
         <ul class="grid max-w-120 grid-cols-2 gap-3 lg:mt-5 lg:block lg:space-y-3">
@@ -67,14 +67,14 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
                   {...(channel.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  class="group flex h-12 items-center justify-center gap-3 rounded-full border border-line bg-white font-semibold text-ink transition-colors hover:border-ink lg:border-0 lg:inline-flex lg:h-auto lg:justify-start lg:rounded-none lg:bg-transparent lg:text-lg lg:font-normal"
+                  class="group flex h-12 items-center justify-center gap-3 rounded-full border border-line bg-white font-semibold text-ink transition-colors hover:border-ink lg:border-0 lg:inline-flex lg:h-auto lg:justify-start lg:rounded-none lg:bg-transparent lg:text-lg lg:font-normal dark:border-plum-700 dark:bg-plum-800 dark:text-white dark:hover:border-white dark:lg:bg-transparent"
                 >
-                  <channel.icon class="size-5 shrink-0 text-ink" />
+                  <channel.icon class="size-5 shrink-0 text-ink dark:text-white" />
                   <span class="lg:sr-only">
                     {channel.label}
                     <span class="max-lg:hidden">:</span>
                   </span>
-                  <span class="underline decoration-line decoration-1 underline-offset-4 transition-colors group-hover:decoration-secondary max-lg:hidden">
+                  <span class="underline decoration-line dark:decoration-plum-700 decoration-1 underline-offset-4 transition-colors group-hover:decoration-secondary max-lg:hidden">
                     {channel.value}
                   </span>
                 </a>
@@ -86,7 +86,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
     </div>
 
     <!-- Formulario -->
-    <div class="mt-10 rounded-3xl border border-line bg-white/60 p-5 backdrop-blur-2xl md:p-8 lg:mt-0">
+    <div class="mt-10 rounded-3xl border border-line bg-white/60 p-5 backdrop-blur-2xl dark:border-plum-800 dark:bg-plum-900/60 md:p-8 lg:mt-0">
       <h3 class="sr-only">Formulario de contacto</h3>
 
       <form
@@ -111,7 +111,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
 
         <div>
           <label for="contact-name" class={labelClass}>
-            Nombre y apellido <span class="text-muted" aria-hidden="true"
+            Nombre y apellido <span class="text-muted dark:text-plum-400" aria-hidden="true"
               >*</span
             >
           </label>
@@ -130,7 +130,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
 
         <div>
           <label for="contact-company" class={labelClass}>
-            Empresa <span class="font-normal text-muted"
+            Empresa <span class="font-normal text-muted dark:text-plum-400"
               >(opcional)</span
             >
           </label>
@@ -147,7 +147,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
 
         <div>
           <label for="contact-email-input" class={labelClass}>
-            Email <span class="text-muted" aria-hidden="true">*</span>
+            Email <span class="text-muted dark:text-plum-400" aria-hidden="true">*</span>
           </label>
           <input
             id="contact-email-input"
@@ -163,7 +163,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
 
         <div>
           <label for="contact-phone" class={labelClass}>
-            Teléfono <span class="text-muted" aria-hidden="true">*</span>
+            Teléfono <span class="text-muted dark:text-plum-400" aria-hidden="true">*</span>
           </label>
           <input
             id="contact-phone"
@@ -182,7 +182,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
         <div class="md:col-span-2">
           <label for="contact-service" class={labelClass}>
             ¿Qué solución necesitas? <span
-              class="text-muted"
+              class="text-muted dark:text-plum-400"
               aria-hidden="true">*</span
             >
           </label>
@@ -191,7 +191,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
               id="contact-service"
               name="tipo_de_proyecto"
               required
-              class={`${fieldClass} appearance-none pr-11`}
+              class={`${fieldClass} appearance-none pr-11 dark:*:bg-plum-800`}
             >
               <option value="" selected disabled>Selecciona una opción</option
               >
@@ -202,7 +202,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
               }
             </select>
             <svg
-              class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted"
+              class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted dark:text-plum-400"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -216,7 +216,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
 
         <div class="md:col-span-2">
           <label for="contact-details" class={labelClass}>
-            Detalles del proyecto <span class="font-normal text-muted"
+            Detalles del proyecto <span class="font-normal text-muted dark:text-plum-400"
               >(opcional)</span
             >
           </label>
@@ -236,15 +236,15 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
               name="acepta_privacidad"
               value="Sí"
               required
-              class="mt-1 size-4 shrink-0 accent-ink"
+              class="mt-1 size-4 shrink-0 accent-ink dark:accent-secondary"
             />
-            <span class="text-base text-body">
+            <span class="text-base text-body dark:text-plum-300">
               He leído y acepto la <a
                 href="/privacidad"
-                class="link text-ink"
+                class="link text-ink dark:text-white"
                 >política de privacidad</a
               > y autorizo el uso de mis datos para responder esta consulta.
-              <span class="text-muted" aria-hidden="true">*</span>
+              <span class="text-muted dark:text-plum-400" aria-hidden="true">*</span>
             </span>
           </label>
         </div>
@@ -263,7 +263,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
 
         <p
           id="contact-status"
-          class="min-h-6 text-base text-body md:col-span-2"
+          class="min-h-6 text-base text-body dark:text-plum-300 md:col-span-2"
           role="status"
           aria-live="polite"
         >
@@ -289,7 +289,7 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
     submitButton.disabled = true;
     submitButton.textContent = "Enviando…";
     status.textContent = "Enviando tu consulta…";
-    status.className = "min-h-6 text-base text-body md:col-span-2";
+    status.className = "min-h-6 text-base text-body dark:text-plum-300 md:col-span-2";
 
     try {
       const response = await fetch(form.action, {
@@ -304,12 +304,12 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
       status.textContent =
         "Consulta enviada. Te responderemos pronto para agendar la reunión.";
       status.className =
-        "min-h-6 text-base font-semibold text-ink md:col-span-2";
+        "min-h-6 text-base font-semibold text-ink dark:text-white md:col-span-2";
     } catch {
       const email = form.dataset.email;
       status.innerHTML = `La consulta no se envió. Vuelve a intentarlo o escríbenos a <a class="link" href="mailto:${email}">${email}</a>.`;
       status.className =
-        "min-h-6 text-base font-semibold text-secondary-700 md:col-span-2";
+        "min-h-6 text-base font-semibold text-secondary-700 dark:text-secondary-400 md:col-span-2";
     } finally {
       submitButton.disabled = false;
       submitButton.textContent = defaultButtonText;

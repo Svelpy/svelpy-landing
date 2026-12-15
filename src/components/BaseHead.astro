@@ -68,6 +68,22 @@ const organization = {
 
 <script is:inline>
   document.documentElement.classList.add("js");
+
+  // Tema: la elección guardada manda; si no hay, se sigue al sistema.
+  // Va en línea en el <head> para que la página no parpadee en claro.
+  (() => {
+    let stored = null;
+    try {
+      stored = localStorage.getItem("theme");
+    } catch {}
+    const dark =
+      stored === "dark" ||
+      (stored !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", dark ? "#2A182D" : "#FFFFFF");
+  })();
 </script>
 <script type="application/ld+json" set:html={JSON.stringify(organization)} />
 

@@ -1,0 +1,87 @@
+---
+// ThemeToggle.astro — Cambia entre modo claro y oscuro.
+// La clase "dark" la pone el script de BaseHead antes de pintar; aquí solo se alterna y se guarda.
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-pressed="false"
+  aria-label="Modo oscuro"
+  class:list={[
+    "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5 dark:text-white dark:hover:bg-white/10",
+    className,
+  ]}
+>
+  <!-- Luna en modo claro, sol en modo oscuro -->
+  <svg
+    class="size-5 dark:hidden"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z"></path>
+  </svg>
+  <svg
+    class="hidden size-5 dark:block"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path
+      d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+    ></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const apply = (dark: boolean) => {
+    root.classList.toggle("dark", dark);
+    themeColor?.setAttribute("content", dark ? "#2A182D" : "#FFFFFF");
+    toggles.forEach((toggle) => toggle.setAttribute("aria-pressed", String(dark)));
+  };
+
+  const storedTheme = () => {
+    try {
+      return localStorage.getItem("theme");
+    } catch {
+      return null;
+    }
+  };
+
+  apply(root.classList.contains("dark"));
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark);
+      try {
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      } catch {}
+    });
+  });
+
+  // Sin elección guardada, el tema sigue al sistema también en vivo
+  systemDark.addEventListener("change", (event) => {
+    if (!storedTheme()) apply(event.matches);
+  });
+</script>
