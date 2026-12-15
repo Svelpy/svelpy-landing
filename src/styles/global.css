@@ -36,10 +36,11 @@
   --text-6xl: 4.5rem;
   --text-7xl: 6rem;
 
-  /* Base neutra: la página es blanca y alterna con un gris muy suave */
-  --color-ink: #19171b; /* titulares y botón oscuro */
-  --color-body: #48454d; /* párrafos */
-  --color-muted: #6e6b73; /* texto atenuado (5.2:1 sobre blanco) */
+  /* Base neutra: la página es blanca y alterna con un gris muy suave.
+     El texto es ciruela, el color de las letras del logo (no hay negro en la marca). */
+  --color-ink: #2a182d; /* titulares y botón oscuro: ciruela del logo (16:1 sobre blanco) */
+  --color-body: #503756; /* párrafos: plum-700 (10:1 sobre blanco) */
+  --color-muted: #6b5170; /* texto atenuado: plum-600 (6.9:1 sobre blanco, 6.4:1 sobre mist) */
   --color-line: #e6e5e8; /* bordes de paneles, campos y botones */
   --color-mist: #f6f6f7; /* secciones alternas */
 

@@ -1,21 +1,23 @@
 ---
-// IsotipoMark.astro — Isotipo de Svelpy en SVG
-// variant "dark": para fondos claros (exteriores ciruela, interiores naranja)
+// IsotipoMark.astro — Isotipo de Svelpy en SVG, con los colores de los logos oficiales
+// (src/assets/logos). No usar otros colores.
+// variant "dark": para fondos claros (exteriores ciruela #2A182D, interiores naranja #FF4724)
 // variant "light": para fondos oscuros (exteriores naranja, interiores blancos)
-// variant "auto": interiores naranja; exteriores ciruela en modo claro y blancos en modo oscuro
+// variant "auto": "dark" en modo claro y "light" en modo oscuro
 interface Props {
   variant?: "light" | "dark" | "auto";
   class?: string;
-  // Reemplaza el color de los trazos exteriores (p. ej. el isotipo de fondo)
-  outerClass?: string;
 }
 
-const { variant = "auto", class: className = "size-10", outerClass } = Astro.props;
+const { variant = "auto", class: className = "size-10" } = Astro.props;
 
 const strokes = {
   dark: { inner: "stroke-secondary", outer: "stroke-plum-900" },
   light: { inner: "stroke-white", outer: "stroke-secondary" },
-  auto: { inner: "stroke-secondary", outer: "stroke-plum-900 dark:stroke-white" },
+  auto: {
+    inner: "stroke-secondary dark:stroke-white",
+    outer: "stroke-plum-900 dark:stroke-secondary",
+  },
 }[variant];
 ---
 
@@ -29,5 +31,5 @@ const strokes = {
   class={className}
 >
   <path class={strokes.inner} d="M158 465 475 650M601 433 920 615"></path>
-  <path class={outerClass ?? strokes.outer} d="M158 465 540 243M920 615 540 835"></path>
+  <path class={strokes.outer} d="M158 465 540 243M920 615 540 835"></path>
 </svg>

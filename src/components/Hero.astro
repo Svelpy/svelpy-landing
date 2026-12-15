@@ -6,7 +6,9 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
 
 <section id="hero" class="relative overflow-hidden bg-white dark:bg-plum-900 pt-20 pb-16 md:pt-36 md:pb-24">
   <div class="hero-grid container-page">
-    <!-- Isotipo: el corchete "<" y el ">" se cierran al cargar la página -->
+    <!-- Isotipo: el corchete "<" y el ">" se cierran al cargar la página.
+         Colores del logo oficial: claro = exteriores ciruela e interiores naranja;
+         oscuro = exteriores naranja e interiores blancos. -->
     <svg
       class="hero-mark"
       viewBox="84 84 912 912"
@@ -16,12 +18,12 @@ import WhatsappIcon from "./icons/WhatsappIcon.astro";
       aria-hidden="true"
     >
       <g data-mark="open">
-        <path class="stroke-secondary" d="M158 465 475 650"></path>
-        <path class="stroke-ink dark:stroke-white" d="M158 465 540 243"></path>
+        <path class="stroke-secondary dark:stroke-white" d="M158 465 475 650"></path>
+        <path class="stroke-plum-900 dark:stroke-secondary" d="M158 465 540 243"></path>
       </g>
       <g data-mark="close">
-        <path class="stroke-secondary" d="M601 433 920 615"></path>
-        <path class="stroke-ink dark:stroke-white" d="M920 615 540 835"></path>
+        <path class="stroke-secondary dark:stroke-white" d="M601 433 920 615"></path>
+        <path class="stroke-plum-900 dark:stroke-secondary" d="M920 615 540 835"></path>
       </g>
     </svg>
 
