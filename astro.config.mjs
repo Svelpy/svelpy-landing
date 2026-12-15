@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
@@ -9,6 +10,13 @@ export default defineConfig({
   // Las páginas siguen siendo estáticas; solo /api/contact se ejecuta en el servidor.
   // imageService "compile": las imágenes se optimizan con sharp en la build (Cloudflare no lo soporta en runtime).
   adapter: cloudflare({ imageService: "compile" }),
+  // Genera /sitemap-index.xml en la build. Solo entran las páginas indexables:
+  // las legales y la 404 llevan noindex (LegalLayout), así que quedan fuera.
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/(404|privacidad|terminos|cookies)\/?$/.test(page),
+    }),
+  ],
   env: {
     schema: {
       RESEND_API_KEY: envField.string({ context: "server", access: "secret" }),
