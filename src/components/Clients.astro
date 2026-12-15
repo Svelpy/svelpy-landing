@@ -7,14 +7,19 @@
 import { clients } from "../data/company";
 
 // Cada logo tiene proporciones y márgenes distintos: se ajusta uno por uno
-// para que los tres se vean del mismo peso.
+// para que todos se vean del mismo peso.
 const logoSizes: Record<string, string> = {
   dulcevizzio: "h-[min(4rem,17vw)] w-auto md:h-24",
   pinodo: "w-[min(8rem,35vw)] md:w-52",
   tupaclub: "w-[min(6.5rem,24vw)] md:w-40",
+  almafit: "h-[min(4rem,17vw)] w-auto md:h-24",
 };
 
-// Con solo tres clientes una fila no cubre una pantalla ancha: se repiten dentro
+// Logo sin ajuste propio: cabe en una caja que nunca supera el alto de la fila
+// (si la sobrepasa, la máscara de los bordes lo recorta arriba y abajo).
+const defaultLogoSize = "max-h-16 w-24 object-contain md:max-h-24 md:w-40";
+
+// Con pocos clientes una fila no cubre una pantalla ancha: se repiten dentro
 // de cada copia para que nunca quede un hueco al desplazarse.
 const REPEAT = 3;
 const row = Array.from({ length: REPEAT }, () => clients).flat();
@@ -55,7 +60,7 @@ const row = Array.from({ length: REPEAT }, () => clients).flat();
                   alt={decorative ? "" : client.name}
                   class:list={[
                     "max-w-none brightness-0 invert",
-                    logoSizes[client.id] ?? "w-24 md:w-40",
+                    logoSizes[client.id] ?? defaultLogoSize,
                   ]}
                   loading="lazy"
                   decoding="async"

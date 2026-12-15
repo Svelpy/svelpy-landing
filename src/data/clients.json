@@ -22,5 +22,13 @@
     "company": "Tupa Club",
     "logo": "/clients/tupaclub.webp",
     "redirect": true
+  },
+  {
+    "id": "almafit",
+    "name": "AlmaFit",
+    "url": "https://almafit.svelpy.com/",
+    "company": "AlmaFit",
+    "logo": "/clients/almafit.webp",
+    "redirect": true
   }
 ]
