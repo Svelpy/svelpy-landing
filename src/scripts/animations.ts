@@ -10,10 +10,11 @@
 // (Otras animaciones viven en su componente: cambio de tema en ThemeToggle,
 // corchetes de Servicios y botón de enviar en Contact, con CSS.)
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+// ScrollTrigger solo hace falta para el parallax de los isotipos de fondo, que
+// están lejos del hero: se descarga aparte para que la entrada arranque antes.
+gsap.registerPlugin(SplitText);
 
 const EASE = "power3.out";
 const { random } = gsap.utils;
@@ -354,8 +355,13 @@ const followCursor = () => {
 
 // Isotipos de fondo (Nosotros, Contacto): al hacer scroll se mueven más lento
 // que el contenido y giran apenas, para dar profundidad.
-const parallaxBackdrops = () => {
-  gsap.utils.toArray<HTMLElement>("[data-backdrop]").forEach((backdrop) => {
+const parallaxBackdrops = async (context: gsap.Context) => {
+  const backdrops = gsap.utils.toArray<HTMLElement>("[data-backdrop]");
+  if (!backdrops.length) return;
+  const { ScrollTrigger } = await import("gsap/ScrollTrigger");
+  gsap.registerPlugin(ScrollTrigger);
+  // Se agrega al contexto de matchMedia para que se deshaga si cambia la preferencia
+  context.add(() => backdrops.forEach((backdrop) => {
     gsap.fromTo(
       backdrop,
       { yPercent: -7, rotate: -3 },
@@ -371,7 +377,7 @@ const parallaxBackdrops = () => {
         },
       },
     );
-  });
+  }));
 };
 
 // Preguntas frecuentes: abre y cierra cada <details> animando la altura.
@@ -433,12 +439,12 @@ const animateFaq = () => {
 };
 
 export const initAnimations = () => {
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", (context) => {
     const hasMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     animateHero(() => {
       if (hasMouse) followCursor();
     });
     animateFaq();
-    parallaxBackdrops();
+    parallaxBackdrops(context);
   });
 };
