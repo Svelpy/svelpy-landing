@@ -27,9 +27,8 @@ const logoSizes: Record<string, string> = {
       class="mx-auto mt-8 grid max-w-4xl grid-cols-3 md:mt-10"
     >
       {
-        clients.map((client) => (
-          // Por el momento sin enlace a las apps de los clientes
-          <li class="flex h-20 items-center justify-center md:h-32">
+        clients.map((client) => {
+          const logo = (
             <img
               src={client.logo}
               alt={client.name}
@@ -37,8 +36,25 @@ const logoSizes: Record<string, string> = {
               loading="lazy"
               decoding="async"
             />
-          </li>
-        ))
+          );
+          return (
+            <li class="flex h-20 items-center justify-center md:h-32">
+              {client.redirect ? (
+                <a
+                  href={client.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${client.name} (se abre en una pestaña nueva)`}
+                  class="transition-opacity hover:opacity-80"
+                >
+                  {logo}
+                </a>
+              ) : (
+                logo
+              )}
+            </li>
+          );
+        })
       }
     </ul>
   </div>

@@ -1,6 +1,6 @@
 ---
 // Contact.astro — Sección "Contacto"
-import { companyInfo, services, whatsappUrl } from "../data/company";
+import { companyInfo, contact, services, whatsappUrl } from "../data/company";
 import BackdropMark from "./BackdropMark.astro";
 import MailIcon from "./icons/MailIcon.astro";
 import WhatsappIcon from "./icons/WhatsappIcon.astro";
@@ -47,11 +47,10 @@ const labelClass = "mb-2 block text-base font-medium text-ink";
     <div class="contents lg:block">
       <div>
         <h2 id="contacto-title" class="type-heading text-ink">
-          Cuéntanos qué necesitas
+          {contact.title}
         </h2>
         <p class="mt-6 max-w-120 text-lg leading-relaxed text-body md:text-xl">
-          Completa el formulario con lo que tienes en mente, aunque todavía sea
-          una idea general.
+          {contact.description}
         </p>
       </div>
 

@@ -4,20 +4,23 @@
     "name": "Dulce Vizzio",
     "url": "https://dulcevizzio.com/",
     "company": "Repostería Dulce Vizzio",
-    "logo": "/clients/dulcevizzio.webp"
+    "logo": "/clients/dulcevizzio.webp",
+    "redirect": true
   },
   {
     "id": "pinodo",
     "name": "Pinodo",
-    "url": "https://pinodo.com/",
+    "url": "https://pinodo.net/",
     "company": "Pinodo",
-    "logo": "/clients/pinodo.webp"
+    "logo": "/clients/pinodo.webp",
+    "redirect": true
   },
   {
     "id": "tupaclub",
     "name": "Tupa Club",
     "url": "https://farmatupa.com/",
     "company": "Tupa Club",
-    "logo": "/clients/tupaclub.webp"
+    "logo": "/clients/tupaclub.webp",
+    "redirect": true
   }
 ]

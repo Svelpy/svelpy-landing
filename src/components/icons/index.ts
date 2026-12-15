@@ -9,6 +9,7 @@ import LifebuoyIcon from "./LifebuoyIcon.astro";
 import ShieldCheckIcon from "./ShieldCheckIcon.astro";
 import BoltIcon from "./BoltIcon.astro";
 import MessagesIcon from "./MessagesIcon.astro";
+import GlobeIcon from "./GlobeIcon.astro";
 
 export const icons: Record<IconName, typeof CodeIcon> = {
   code: CodeIcon,
@@ -20,4 +21,5 @@ export const icons: Record<IconName, typeof CodeIcon> = {
   quality: ShieldCheckIcon,
   speed: BoltIcon,
   transparency: MessagesIcon,
+  globe: GlobeIcon,
 };
