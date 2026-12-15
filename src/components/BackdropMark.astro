@@ -1,6 +1,9 @@
 ---
 // BackdropMark.astro — Isotipo grande y desenfocado de fondo, cortado por el borde de la pantalla.
-// Va detrás del contenido: la sección debe ser `relative overflow-hidden` y su contenedor `relative`.
+// Se sale libre hacia las secciones vecinas: la sección que lo contiene es `relative overflow-x-clip`
+// (recorta solo a los lados, para que no haya scroll horizontal) y su contenedor `relative`.
+// Pasa por encima del fondo de las secciones vecinas y por debajo de su contenido: el contenedor
+// de cada vecina que alcanza (Servicios, Preguntas, pie) lleva `relative z-1`.
 // Muy tenue, como marca de agua: acompaña sin competir con el contenido.
 // Usa los colores del logo oficial de cada modo (ver IsotipoMark). En oscuro va más tenue:
 // sus trazos blancos al 80 % tapaban los titulares blancos.
