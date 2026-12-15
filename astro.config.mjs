@@ -30,6 +30,19 @@ export default defineConfig({
         access: "secret",
         default: "Svelpy Web <contacto@mail.svelpy.com>",
       }),
+      // Cloudflare Turnstile (anti-spam del formulario). Ambas son opcionales: sin la
+      // clave del sitio no se muestra el captcha y sin la secreta no se verifica.
+      // La clave del sitio se inyecta en la build: debe estar definida al compilar.
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
+      }),
+      TURNSTILE_SECRET_KEY: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
     },
   },
   vite: {

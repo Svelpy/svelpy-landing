@@ -1,6 +1,11 @@
 // Endpoint del formulario de contacto: valida y envía el correo con Resend.
 import type { APIRoute } from "astro";
-import { CONTACT_FROM, CONTACT_TO, RESEND_API_KEY } from "astro:env/server";
+import {
+  CONTACT_FROM,
+  CONTACT_TO,
+  RESEND_API_KEY,
+  TURNSTILE_SECRET_KEY,
+} from "astro:env/server";
 
 export const prerender = false;
 
@@ -22,6 +27,30 @@ const field = (data: FormData, name: string, max: number) =>
     .trim()
     .slice(0, max);
 
+// Comprueba con Cloudflare que el captcha de Turnstile se resolvió en este sitio.
+// Sin TURNSTILE_SECRET_KEY la verificación se omite (el formulario sigue igual que antes).
+const verifyTurnstile = async (token: string, ip: string | null) => {
+  if (!TURNSTILE_SECRET_KEY) return true;
+  if (!token) return false;
+
+  const body = new FormData();
+  body.append("secret", TURNSTILE_SECRET_KEY);
+  body.append("response", token);
+  if (ip) body.append("remoteip", ip);
+
+  try {
+    const response = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      { method: "POST", body },
+    );
+    const result = (await response.json()) as { success?: boolean };
+    return result.success === true;
+  } catch (error) {
+    console.error("Turnstile error", error);
+    return false;
+  }
+};
+
 export const POST: APIRoute = async ({ request }) => {
   let data: FormData;
   try {
@@ -32,6 +61,11 @@ export const POST: APIRoute = async ({ request }) => {
 
   // Honeypot: los bots completan este campo; respondemos OK sin enviar nada.
   if (field(data, "_honey", 200)) return json({ ok: true });
+
+  const token = field(data, "cf-turnstile-response", 2048);
+  if (!(await verifyTurnstile(token, request.headers.get("CF-Connecting-IP")))) {
+    return json({ ok: false, error: "Verificación anti-spam fallida" }, 403);
+  }
 
   const nombre = field(data, "nombre", 80);
   const empresa = field(data, "empresa", 100);

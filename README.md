@@ -8,7 +8,7 @@ Sitio web de [Svelpy](https://svelpy.com): portada, servicios, clientes, pregunt
 - [Tailwind CSS 4](https://tailwindcss.com) (vía `@tailwindcss/vite`).
 - [GSAP](https://gsap.com) para las animaciones (`src/scripts/animations.ts`).
 - Despliegue en Cloudflare con `@astrojs/cloudflare`.
-- Correos del formulario con [Resend](https://resend.com).
+- Correos del formulario con [Resend](https://resend.com) y protección anti-spam con Cloudflare Turnstile.
 
 Requiere Node 22.12 o superior.
 
@@ -39,6 +39,8 @@ Se configuran en Cloudflare (o en un archivo `.env` para desarrollo local).
 | `CONTACT_TO`                   | secreto  | Correo que recibe las consultas (por defecto `soporte@svelpy.com`).     |
 | `CONTACT_FROM`                 | secreto  | Remitente de los correos (por defecto `Svelpy Web <contacto@mail.svelpy.com>`). |
 | `PUBLIC_GA_ID`                 | pública  | ID de Google Analytics. Si existe, aparece el aviso de cookies y GA carga solo con consentimiento. |
+| `PUBLIC_TURNSTILE_SITE_KEY`    | pública  | Clave del sitio de Cloudflare Turnstile. Si existe, el formulario muestra el captcha. |
+| `TURNSTILE_SECRET_KEY`         | secreto  | Clave secreta de Turnstile. Si existe, el servidor rechaza envíos sin captcha válido. |
 
 ## SEO
 
